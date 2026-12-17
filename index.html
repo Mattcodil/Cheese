@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>دزد پنیر — نمونه اولیه</title>
+<title>دزد پنیر</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -24,14 +24,16 @@ main{flex:1;display:flex;flex-direction:column;justify-content:center}
 .center{text-align:center}
 h1{font-size:30px;margin:0 0 4px;line-height:1.3}
 h2{font-size:21px;margin:6px 0 10px}
+h3{font-size:17px;margin:14px 0 4px;color:var(--cheese)}
 p{margin:6px 0}
 .dim{color:var(--dim)}
 .big{font-size:64px;line-height:1.2}
-.btn{display:block;width:100%;min-height:52px;margin-top:14px;padding:12px 16px;border:0;border-radius:14px;
+.btn{display:block;width:100%;min-height:52px;margin-top:12px;padding:12px 16px;border:0;border-radius:14px;
   background:var(--cheese);color:#2b2100;font:inherit;font-weight:800;font-size:17px;cursor:pointer}
 .btn:active{background:var(--cheese-d)}
 .btn[disabled]{opacity:.35;cursor:default}
 .btn.ghost{background:var(--card2);color:var(--ink);font-weight:600}
+.btn.sm{min-height:46px;font-size:15px}
 .row{display:flex;gap:10px;align-items:center}
 .row>*{flex:1}
 .stepper{display:flex;align-items:center;justify-content:center;gap:18px;margin:10px 0}
@@ -39,9 +41,17 @@ p{margin:6px 0}
 .stepper b{font-size:34px;min-width:40px;text-align:center}
 input[type=text],select{width:100%;min-height:46px;margin:4px 0;padding:8px 12px;border-radius:12px;border:1px solid var(--line);
   background:#171a33;color:var(--ink);font:inherit}
+.prow{display:flex;gap:8px;align-items:center}
+.prow input{flex:1}
+.av{width:50px;height:46px;flex:none;border-radius:12px;border:1px solid var(--line);background:var(--card2);font-size:26px;cursor:pointer}
 label.sw{display:flex;align-items:center;gap:10px;margin-top:12px;color:var(--ink)}
 label.sw input{width:22px;height:22px;accent-color:var(--cheese)}
 label.sw.off{opacity:.4}
+.setrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.setrow:last-of-type{border:0}
+.setrow small{display:block;color:var(--dim);line-height:1.5}
+.setrow input[type=checkbox]{width:26px;height:26px;accent-color:var(--cheese);flex:none}
+.setrow select{width:auto;min-width:110px;flex:none}
 .opt{display:block;width:100%;min-height:50px;margin:8px 0;padding:10px 14px;text-align:right;border-radius:14px;border:2px solid var(--line);
   background:var(--card2);color:var(--ink);font:inherit;font-size:17px;cursor:pointer}
 .opt.sel{border-color:var(--cheese);background:#3a3550}
@@ -62,26 +72,40 @@ ul.plain li:last-child{border:0}
 table{width:100%;border-collapse:collapse;font-size:15px}
 td,th{padding:7px 4px;text-align:right;border-bottom:1px solid var(--line)}
 th{color:var(--dim);font-weight:600}
-.pill{padding:1px 9px;border-radius:99px;font-size:13px}
+.pill{padding:1px 9px;border-radius:99px;font-size:13px;white-space:nowrap}
 .pill.thief{background:#5a2a36;color:#ffb3b3}.pill.sleepy{background:#1f4a3d;color:#a6f0cf}
 .pill.fall{background:#5a4a1c;color:#ffe08a}.pill.fol{background:#5a2a36;color:#ffb3b3}
-details{margin-top:10px;color:var(--dim)}
-details summary{cursor:pointer;color:var(--ink)}
-details li{margin:6px 0}
 .overlay{position:fixed;inset:0;background:rgba(10,10,25,.8);display:flex;align-items:center;justify-content:center;padding:20px;z-index:5}
 .overlay .card{max-width:380px;width:100%}
 .note{border-right:4px solid var(--cheese);padding:4px 12px;margin:10px 0;background:rgba(255,255,255,.04);border-radius:8px}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.pgrid div{background:var(--card2);border-radius:14px;padding:8px 2px;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pgrid span{display:block;font-size:30px;line-height:1.2}
+.order{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0;color:var(--dim);font-size:14px}
+.order b{background:var(--card2);color:var(--ink);padding:2px 10px;border-radius:99px;font-weight:600}
+.hour{font-size:96px;font-weight:800;color:var(--cheese);animation:pop .7s ease-out both}
+@keyframes pop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}
+.moon{animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.menu .btn{text-align:right;display:flex;align-items:center;gap:10px}
+.menu .btn small{display:block;font-weight:400;opacity:.75;font-size:13px}
+.badge{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.badge:last-child{border:0}
+.badge .e{font-size:32px}
+.badge.locked{opacity:.4}
+.good{color:var(--good)}.bad{color:var(--bad)}
+@media (prefers-reduced-motion:reduce){.hour,.moon{animation:none}}
 </style>
 </head>
 <body>
 <div id="wrap">
-  <header><span class="brand">🧀 دزد پنیر</span><button class="link" data-act="quitAsk" id="quitBtn" hidden>خروج</button></header>
+  <header><span class="brand">🧀 دزد پنیر</span><button class="link" id="navBtn" hidden></button></header>
   <main id="app"></main>
 </div>
 <script>
 'use strict';
 const $app = document.getElementById('app');
-const quitBtn = document.getElementById('quitBtn');
+const navBtn = document.getElementById('navBtn');
 
 /* ---------- helpers ---------- */
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -89,18 +113,79 @@ const rnd = n => { const a = new Uint32Array(1); crypto.getRandomValues(a); retu
 function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=rnd(i+1); [a[i],a[j]]=[a[j],a[i]]; } return a; }
 const fa = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
 const DIE = '⚀⚁⚂⚃⚄⚅';
+const AV = ['🐭','🐹','🐰','🐱','🦔','🐿️','🦫','🐻'];
 const ROLE = {
   thief:  {name:'دزد پنیر',      emoji:'🐭', cls:'thief'},
   sleepy: {name:'موش خواب‌آلود', emoji:'😴', cls:'sleepy'},
   fall:   {name:'موش بدشانس',    emoji:'🤕', cls:'fall'}
 };
-const nm = i => `<b>${esc(G.names[i])}</b>`;
-const list = idx => idx.length ? idx.map(nm).join('، ') : '';
+const ACH = [
+  {id:'detective', e:'🕵️', t:'کارآگاه',        d:'به دزد رأی دادی و موش‌ها بردند.'},
+  {id:'witness',   e:'👀', t:'شاهد عینی',      d:'دزد را هنگام برداشتن پنیر دیدی و موش‌ها بردند.'},
+  {id:'master',    e:'🧀', t:'دزد ماهر',       d:'دزد بودی و لو نرفتی.'},
+  {id:'loyal',     e:'🤝', t:'پیروی وفادار',   d:'پیرو بودی و دزد برد.'},
+  {id:'scapegoat', e:'🐑', t:'قربانی بی‌گناه', d:'بی‌گناه بودی ولی بیشترین رأی را گرفتی.'},
+  {id:'lone',      e:'🤕', t:'تک‌رو',          d:'به‌عنوان موش بدشانس بیشترین رأی را گرفتی.'}
+];
 
-/* ---------- state ---------- */
-let cfg = { n:6, names:Array.from({length:8},(_,i)=>'بازیکن '+fa(i+1)), fall:false, talk:180 };
-let G = null, timer = null, quitAsk = false, showRules = false;
+/* ---------- storage (always optional) ---------- */
+const LS = 'cheese-thief-v2:';
+function load(k, def){ try{ const v = localStorage.getItem(LS+k); return v ? JSON.parse(v) : def; }catch(e){ return def; } }
+function save(k, v){ try{ localStorage.setItem(LS+k, JSON.stringify(v)); }catch(e){} }
+function drop(k){ try{ localStorage.removeItem(LS+k); }catch(e){} }
 
+const set = Object.assign({ music:false, sfx:true, hist:true, stats:true, ach:true, talk:180, hourSec:2 }, load('set', {}));
+const cfg = Object.assign({ n:6, fall:false, names:Array.from({length:8},(_,i)=>'بازیکن '+fa(i+1)), avs:AV.slice() }, load('cfg', {}));
+if (!Array.isArray(cfg.names) || cfg.names.length<8) cfg.names = Array.from({length:8},(_,i)=>'بازیکن '+fa(i+1));
+if (!Array.isArray(cfg.avs) || cfg.avs.length<8) cfg.avs = AV.slice();
+
+let G = null, scr = 'home', timer = null, introT = null, quitAsk = false, wipeAsk = false;
+let savedGame = load('game', null);
+
+/* ---------- audio (synthesized, optional) ---------- */
+let AC = null;
+function ac(){
+  try{
+    if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)();
+    if (AC.state==='suspended') AC.resume();
+    return AC;
+  }catch(e){ return null; }
+}
+function tone(f, d=0, dur=.2, type='sine', vol=.1){
+  try{
+    const a = AC; if(!a) return;
+    const o = a.createOscillator(), g = a.createGain(), t = a.currentTime+d;
+    o.type = type; o.frequency.value = f;
+    g.gain.setValueAtTime(.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t+.02);
+    g.gain.exponentialRampToValueAtTime(.0001, t+dur);
+    o.connect(g); g.connect(a.destination); o.start(t); o.stop(t+dur+.05);
+  }catch(e){}
+}
+const FX = {
+  dice(){ for(let k=0;k<6;k++) tone(140+rnd(260), k*.06, .05, 'square', .05); },
+  tick(){ tone(1000, 0, .06, 'square', .05); },
+  wake(){ tone(392, 0, .15, 'triangle', .1); tone(523, .12, .25, 'triangle', .1); },
+  cheese(){ tone(660, 0, .1, 'triangle', .1); tone(880, .1, .1, 'triangle', .1); tone(1175, .2, .3, 'triangle', .1); },
+  win(){ [523,659,784,1047].forEach((f,k)=>tone(f, k*.12, .3, 'triangle', .1)); }
+};
+function fx(n){ if (set.sfx && AC) { try{ FX[n](); }catch(e){} } }
+
+let musicMode = null, musicT = null;
+const PENT = [262,294,330,392,440,523];
+function syncMusic(){
+  const want = set.music ? (G && ['intro','night','note'].includes(G.phase) ? 'night' : 'day') : null;
+  if (want===musicMode && (musicT || !want)) return;
+  if (musicT){ clearInterval(musicT); musicT = null; }
+  musicMode = want;
+  if (!want || !AC || document.hidden) return;
+  musicT = setInterval(()=>{
+    if (want==='day') tone(PENT[rnd(PENT.length)], 0, .9, 'sine', .035);
+    else { tone(rnd(2)?110:130.8, 0, 1.6, 'triangle', .05); if(!rnd(3)) tone(466, .3, .8, 'sine', .02); }
+  }, want==='day' ? 650 : 1000);
+}
+
+/* ---------- game setup ---------- */
 function start(){
   const n = cfg.n;
   const names = cfg.names.slice(0,n).map((s,i)=> s.trim() || 'بازیکن '+fa(i+1));
@@ -111,9 +196,11 @@ function start(){
   shuffle(roles);
   const dice = roles.map(()=> n===4 ? [rnd(6)+1, rnd(6)+1] : [rnd(6)+1]);
   const wake = roles.map((r,i)=> r==='thief' ? [...new Set(dice[i])].sort() : (n===4 ? null : [dice[i][0]]));
-  G = { n, names, roles, dice, wake, thief:roles.indexOf('thief'), i:0, phase:'deal', step:'pass', seen:false,
-        followers:[], peek:{}, pick:[], pickInit:false, votes:[], sel:null, left:cfg.talk };
-  render();
+  G = { n, names, avs:cfg.avs.slice(0,n), roles, dice, wake, thief:roles.indexOf('thief'), i:0, phase:'deal', step:'pass', seen:false,
+        followers:[], peek:{}, pick:[], pickInit:false, votes:[], sel:null, left:set.talk, paused:false,
+        introH:0, introRun:false, log:[], res:null, newAch:[] };
+  save('cfg', cfg);
+  savedGame = null; trapBack(); render();
 }
 
 /* ---------- derived info ---------- */
@@ -128,43 +215,170 @@ function pickInfo(){
   return { cand:[], k:0 };
 }
 const canPeek = i => G.n!==4 && G.roles[i]!=='thief' && G.wake[i].every(h=>awakeWith(i,h).length===0);
+function buildLog(){
+  const ev = [];
+  for (let h=1; h<=6; h++){
+    const p = G.wake.map((w,j)=>w.includes(h)?j:-1).filter(j=>j>=0);
+    if (p.length) ev.push({k:'wake', h, p});
+  }
+  ev.push({k:'steal', h:G.wake[G.thief][0], who:G.thief, w:thiefWatchers()});
+  return ev;
+}
+function computeResult(){
+  const n = G.n, cnt = Array(n).fill(0);
+  G.votes.forEach(v=>cnt[v]++);
+  const mx = Math.max(...cnt), top = cnt.map((c,j)=>c===mx?j:-1).filter(j=>j>=0);
+  const fi = G.roles.indexOf('fall');
+  const win = (fi>=0 && top.includes(fi)) ? 'fall' : top.includes(G.thief) ? 'sleepy' : 'thief';
+  const all = [...Array(n).keys()];
+  const winners = all.filter(j => win==='fall' ? j===fi
+    : win==='thief' ? (j===G.thief || G.followers.includes(j))
+    : (G.roles[j]==='sleepy' && !G.followers.includes(j)));
+  return { cnt, top, win, winners, fi };
+}
+function earned(R){
+  const out = [], w = thiefWatchers();
+  G.names.forEach((name,j)=>{
+    const add = id => out.push({name, id});
+    if (R.win==='sleepy' && R.winners.includes(j) && G.votes[j]===G.thief) add('detective');
+    if (R.win==='sleepy' && R.winners.includes(j) && w.includes(j)) add('witness');
+    if (R.win==='thief' && j===G.thief) add('master');
+    if (R.win==='thief' && G.followers.includes(j)) add('loyal');
+    if (R.win==='thief' && R.top.includes(j) && j!==G.thief && !G.followers.includes(j)) add('scapegoat');
+    if (R.win==='fall' && j===R.fi) add('lone');
+  });
+  return out;
+}
+function finish(){
+  const R = computeResult();
+  G.res = R;
+  if (set.stats){
+    const st = load('stats', {});
+    G.names.forEach((name,j)=>{ const s = st[name] || {g:0,w:0}; s.g++; if (R.winners.includes(j)) s.w++; st[name] = s; });
+    save('stats', st);
+  }
+  if (set.hist){
+    const h = load('hist', []);
+    h.unshift({ ts:Date.now(), n:G.n, win:R.win, thief:G.names[G.thief], winners:R.winners.map(j=>G.names[j]) });
+    save('hist', h.slice(0,40));
+  }
+  if (set.ach){
+    const a = load('ach', {}), got = earned(R);
+    got.forEach(({name,id})=>{ (a[name] = a[name] || {})[id] = (a[name][id]||0)+1; });
+    save('ach', a);
+    G.newAch = got;
+  }
+  drop('game'); savedGame = null;
+  G.phase = 'result';
+  fx('win');
+}
 
 /* ---------- views ---------- */
+const nm = i => `${G.avs[i]} <b>${esc(G.names[i])}</b>`;
+const list = idx => idx.map(nm).join('، ');
+
 function passView(i, sub){
-  return `<div class="card center"><div class="big">📱</div>
-    <h2>گوشی را به ${nm(i)} بده</h2><p class="dim">${sub}</p>
+  return `<div class="card center"><div class="big">${G.avs[i]}</div>
+    <h2>گوشی را به <b>${esc(G.names[i])}</b> بده</h2><p class="dim">${sub}</p>
     <button class="btn" data-act="go">من ${esc(G.names[i])} هستم</button></div>`;
 }
 
 function homeView(){
-  const n = cfg.n;
-  const inputs = Array.from({length:n},(_,i)=>`<input type="text" maxlength="14" value="${esc(cfg.names[i])}" data-name="${i}" aria-label="نام بازیکن ${fa(i+1)}">`).join('');
-  const fallOk = n>=6;
+  const resume = savedGame ? `<div class="card center"><p><b>یک بازی نیمه‌تمام داری</b></p>
+    <p class="dim">${fa(savedGame.n)} بازیکن</p>
+    <div class="row"><button class="btn sm" data-act="resume">ادامه</button><button class="btn ghost sm" data-act="discard">حذف</button></div></div>` : '';
+  const extra = [];
+  if (set.hist)  extra.push(`<button class="btn ghost sm" data-act="to" data-v="history">🕘 تاریخچه</button>`);
+  if (set.stats) extra.push(`<button class="btn ghost sm" data-act="to" data-v="stats">📊 آمار</button>`);
+  if (set.ach)   extra.push(`<button class="btn ghost sm" data-act="to" data-v="ach">🏅 دستاوردها</button>`);
   return `<div class="card center"><div class="big">🧀🐭</div><h1>دزد پنیر</h1>
-    <p class="dim">بازی استنتاج اجتماعی · یک گوشی برای همه</p></div>
-  <div class="card"><h2>چند نفرید؟</h2>
+    <p class="dim">ماجراجویی شبانه‌ی موش‌ها · یک گوشی برای همه</p></div>
+    ${resume}
+    <div class="menu">
+      <button class="btn" data-act="to" data-v="setup">🎲 بازی جدید<small>تعداد بازیکنان و تنظیمات</small></button>
+      <button class="btn ghost" data-act="to" data-v="rules">📖 راهنمای بازی<small>آموزش قوانین</small></button>
+      <button class="btn ghost" data-act="to" data-v="settings">⚙️ تنظیمات<small>صدا، زمان‌بندی و امکانات اختیاری</small></button>
+    </div>
+    ${extra.length ? `<div class="row">${extra.join('')}</div>` : ''}`;
+}
+
+function setupView(){
+  const n = cfg.n, ks = Array.from({length:n},(_,i)=>i);
+  const rows = ks.map(i=>`<div class="prow"><button class="av" data-act="av" data-v="${i}" aria-label="تغییر آواتار">${cfg.avs[i]}</button>
+    <input type="text" maxlength="14" value="${esc(cfg.names[i])}" data-name="${i}" aria-label="نام بازیکن ${fa(i+1)}"></div>`).join('');
+  const order = ks.map(i=>`<b>${cfg.avs[i]} ${esc(cfg.names[i].trim()||'بازیکن '+fa(i+1))}</b>`).join(' ← ');
+  const fallOk = n>=6;
+  return `<div class="card"><h2>بازیکنان</h2>
     <div class="stepper"><button data-act="dec" aria-label="کمتر">−</button><b>${fa(n)}</b><button data-act="inc" aria-label="بیشتر">+</button></div>
-    ${inputs}
+    ${rows}
+    <p class="dim" style="font-size:14px">روی آواتار بزن تا موش دیگری انتخاب کنی.</p>
+    <h3>ترتیب انتقال گوشی</h3><div class="order">${order}</div>
+    <button class="btn ghost sm" data-act="shuf">🔀 ترتیب تصادفی</button>
     <label class="sw ${fallOk?'':'off'}"><input type="checkbox" data-fall ${cfg.fall&&fallOk?'checked':''} ${fallOk?'':'disabled'}> موش بدشانس (حالت ویژه، ۶ نفر به بالا)</label>
-    <p class="dim" style="margin-top:12px">زمان بحث</p>
-    <select data-talk>${[60,120,180,300].map(s=>`<option value="${s}" ${cfg.talk===s?'selected':''}>${fa(s/60)} دقیقه</option>`).join('')}</select>
-    <button class="btn" data-act="start">شروع بازی</button>
-    <details><summary>قوانین کوتاه</summary><ul>
-      <li>هر نفر یک نقش مخفی دارد: موش خواب‌آلود یا دزد پنیر (فقط یک دزد).</li>
-      <li>هر کس یک تاس مخفی دارد. عدد تاس، ساعت بیدارشدن او در شب است.</li>
-      <li>شب، کسانی که هم‌ساعت بیدار می‌شوند همدیگر را می‌بینند. دزد پنیر را برمی‌دارد و هر کس هم‌ساعت او باشد، او را می‌بیند.</li>
-      <li>موش خواب‌آلودِ تنها می‌تواند تاس یک نفر دیگر را ببیند.</li>
-      <li>در ۵ نفر به بالا دزد پیرو دارد؛ پیرو طرف دزد را می‌گیرد.</li>
-      <li>در ۴ نفره هر کس دو تاس دارد: خواب‌آلود یکی را برای بیدارشدن انتخاب می‌کند و دزد در هر دو ساعت بیدار است.</li>
-      <li>روز بحث می‌کنید و رأی می‌دهید. اگر دزد بیشترین رأی را بیاورد موش‌ها می‌برند؛ وگرنه دزد و پیروها.</li>
-      <li>موش بدشانس اگر بیشترین رأی را بگیرد، تنها برنده است.</li>
-    </ul></details></div>`;
+    <button class="btn" data-act="start">شروع توزیع نقش‌ها</button></div>`;
+}
+
+function rulesView(){
+  return `<div class="card"><h2>📖 آموزش قوانین</h2>
+    <h3>هدف</h3><p>یکی از شما دزد پنیر است. موش‌های خواب‌آلود باید او را پیدا کنند و دزد باید لو نرود.</p>
+    <h3>آماده‌سازی</h3><p>هر نفر نقش مخفی و یک تاس مخفی می‌گیرد. عدد تاس، ساعت بیدارشدنش در شب است.</p>
+    <h3>شب</h3><ul>
+      <li>ساعت‌های ۱ تا ۶ اعلام می‌شود. هر کس در ساعت تاسش بیدار است.</li>
+      <li>کسانی که هم‌ساعت‌اند همدیگر را می‌بینند.</li>
+      <li>دزد پنیر را برمی‌دارد. هر کس هم‌ساعت او باشد، او را می‌بیند.</li>
+      <li>موش تنها می‌تواند تاس یک نفر دیگر را ببیند.</li>
+      <li>هر نفر گزارش شبانه‌اش را فقط روی گوشی خودش می‌بیند.</li></ul>
+    <h3>پیروها (۵ نفر به بالا)</h3><p>دزد پیرو می‌گیرد و پیرو طرف دزد را می‌گیرد. در ۵ نفره، کسی که دزد را دیده؛ در ۶ نفره، یک نفر به انتخاب دزد؛ در ۷ و ۸ نفره، دو نفر.</p>
+    <h3>۴ نفره</h3><p>هر نفر دو تاس دارد. موش یکی را برای بیدارشدن انتخاب می‌کند و دزد در هر دو ساعت بیدار است. دیدن تاس دیگران و پیرو نداریم.</p>
+    <h3>روز</h3><p>بحث کنید. هر چیزی بگویید، ولی نقش و تاس خود را نشان ندهید. بعد هر نفر مخفیانه به یک نفر رأی می‌دهد.</p>
+    <h3>پایان</h3><p>پررأی‌ترین نفر نقشش را رو می‌کند (در تساوی، همه‌ی پررأی‌ها). اگر دزد باشد، موش‌ها می‌برند؛ وگرنه دزد و پیروهایش.</p>
+    <h3>موش بدشانس</h3><p>در ۶ نفر به بالا قابل فعال‌شدن است. مثل موش‌ها رفتار می‌کند، ولی تنها وقتی برنده است که بیشترین رأی را بگیرد.</p>
+    <p class="dim" style="font-size:14px">مخفی‌کردن اطلاعات روی یک گوشی مشترک امنیت مطلق نیست؛ هدف جلوگیری از افشای تصادفی است.</p></div>`;
+}
+
+function settingsView(){
+  const sw = (k, t, d) => `<div class="setrow"><div>${t}<small>${d}</small></div><input type="checkbox" data-set="${k}" ${set[k]?'checked':''}></div>`;
+  return `<div class="card"><h2>⚙️ تنظیمات</h2>
+    <p class="dim" style="font-size:14px">خاموش یا روشن بودن این‌ها روی قوانین بازی اثری ندارد.</p>
+    ${sw('music','🎵 موسیقی پس‌زمینه','آرام در روز و مرموز در شب')}
+    ${sw('sfx','🔊 افکت صوتی','تاس، ساعت و بیدارشدن')}
+    ${sw('hist','🕘 تاریخچه‌ی بازی','ثبت نتیجه‌ی دورهای قبل')}
+    ${sw('stats','📊 آمار بازیکنان','برد و باخت بر اساس نام')}
+    ${sw('ach','🏅 دستاوردها','نشان‌های سرگرم‌کننده')}
+    <div class="setrow"><div>⏱ زمان بحث</div><select data-setnum="talk">${[60,120,180,300,480].map(s=>`<option value="${s}" ${set.talk===s?'selected':''}>${fa(s/60)} دقیقه</option>`).join('')}</select></div>
+    <div class="setrow"><div>🌙 سرعت اعلام ساعت‌ها</div><select data-setnum="hourSec">${[[1,'سریع'],[2,'معمولی'],[3,'آهسته'],[4,'خیلی آهسته']].map(([v,t])=>`<option value="${v}" ${set.hourSec===v?'selected':''}>${t}</option>`).join('')}</select></div>
+    ${wipeAsk
+      ? `<div class="note">تاریخچه، آمار و دستاوردها پاک شود؟</div><div class="row"><button class="btn ghost sm" data-act="wipeNo">نه</button><button class="btn sm" data-act="wipeYes">پاک شود</button></div>`
+      : `<button class="btn ghost sm" data-act="wipeAsk">🗑 پاک‌کردن تاریخچه و آمار</button>`}
+    </div>`;
+}
+
+const fdate = ts => { try{ return new Date(ts).toLocaleDateString('fa-IR'); }catch(e){ return ''; } };
+const WINTXT = { sleepy:'موش‌ها بردند', thief:'دزد و پیروها بردند', fall:'موش بدشانس برد' };
+function historyView(){
+  const h = load('hist', []);
+  return `<div class="card"><h2>🕘 تاریخچه</h2>` + (h.length
+    ? `<ul class="plain">${h.map(x=>`<li><b>${WINTXT[x.win]}</b> <span class="dim">· ${fa(x.n)} نفره · ${fdate(x.ts)}</span><br><span class="dim">دزد: ${esc(x.thief)} · برندگان: ${esc(x.winners.join('، '))}</span></li>`).join('')}</ul>`
+    : `<p class="dim">هنوز بازی‌ای ثبت نشده.</p>`) + `</div>`;
+}
+function statsView(){
+  const st = load('stats', {}), rows = Object.entries(st).sort((a,b)=>b[1].w-a[1].w||b[1].g-a[1].g);
+  return `<div class="card"><h2>📊 آمار بازیکنان</h2>` + (rows.length
+    ? `<table><tr><th>نام</th><th>بازی</th><th>برد</th><th>باخت</th></tr>${rows.map(([n,s])=>`<tr><td>${esc(n)}</td><td>${fa(s.g)}</td><td class="good">${fa(s.w)}</td><td class="bad">${fa(s.g-s.w)}</td></tr>`).join('')}</table>`
+    : `<p class="dim">هنوز آماری ثبت نشده.</p>`) + `</div>`;
+}
+function achView(){
+  const a = load('ach', {});
+  return `<div class="card"><h2>🏅 دستاوردها</h2>` + ACH.map(d=>{
+    const who = Object.keys(a).filter(n=>a[n][d.id]);
+    return `<div class="badge ${who.length?'':'locked'}"><span class="e">${d.e}</span><div><b>${d.t}</b><br><span class="dim">${d.d}</span>${who.length?`<br><span class="good">${who.map(esc).join('، ')}</span>`:''}</div></div>`;
+  }).join('') + `</div>`;
 }
 
 function dealView(){
   const i = G.i, r = G.roles[i], R = ROLE[r];
   if (G.step==='pass') return passView(i, 'نقش و تاس مخفی‌ات را ببین.');
-  if (!G.seen) return `<div class="card center"><h2>${nm(i)}</h2><p>مطمئن شو کسی صفحه را نمی‌بیند.</p>
+  if (!G.seen) return `<div class="card center"><div class="big">${G.avs[i]}</div><h2>${esc(G.names[i])}</h2><p>مطمئن شو کسی صفحه را نمی‌بیند.</p>
     <button class="btn" data-act="reveal">نقش و تاس من را نشان بده</button></div>`;
   let dicePart, ready = true;
   if (G.n===4){
@@ -184,15 +398,27 @@ function dealView(){
   const goal = r==='thief' ? 'پنیر را بدزد و جلوی لو رفتن را بگیر.'
     : r==='fall' ? 'ظاهراً مثل موش‌های دیگری، ولی فقط وقتی برنده‌ای که بیشترین رأی را بگیری!'
     : 'دزد را پیدا کن و با بقیه به او رأی بده.';
-  return `<div class="card center role-${R.cls}"><span class="tag">${esc(G.names[i])}</span>
+  return `<div class="card center role-${R.cls}"><span class="tag">${G.avs[i]} ${esc(G.names[i])}</span>
     <div class="big">${R.emoji}</div><h2>${R.name}</h2><p class="dim">${goal}</p>${dicePart}
-    <button class="btn" data-act="nextDeal" ${ready?'':'disabled'}>پنهان کن و ادامه بده</button></div>`;
+    <button class="btn" data-act="nextDeal" ${ready?'':'disabled'}>اطلاعات را دیدم؛ پنهان کن</button></div>`;
+}
+
+function introView(){
+  const h = G.introH;
+  if (h===0) return `<div class="card center"><div class="big moon">🌙</div><h2>شب شد</h2>
+    <p>گوشی را وسط میز بگذارید. ساعت‌ها یکی‌یکی اعلام می‌شود و بعد هر نفر گزارش شبانه‌ی خودش را روی گوشی می‌بیند.</p>
+    <button class="btn" data-act="introStart">اعلام ساعت‌ها</button></div>`;
+  if (h>=7) return `<div class="card center"><div class="big">🌅</div><h2>شب تمام شد</h2><p class="dim">حالا نوبت گزارش‌های محرمانه است.</p>
+    <button class="btn" data-act="introDone">شروع گزارش‌ها</button></div>`;
+  return `<div class="card center"><div class="hour">${fa(h)}</div><h2>ساعت ${fa(h)} صبح</h2>
+    <p class="dim">هر کس تاسش ${fa(h)} است، بیدار است.</p>
+    <button class="btn ghost sm" data-act="introSkip">رد کردن</button></div>`;
 }
 
 function nightView(){
   const i = G.i, r = G.roles[i], isT = r==='thief';
   if (G.step==='pass') return passView(i, 'گزارش شبانه‌ی تو آماده است.');
-  let h = `<div class="card"><span class="tag">🌙 شب · ${esc(G.names[i])} · ${ROLE[r].name}</span><ul class="plain">`;
+  let h = `<div class="card"><span class="tag">🌙 شب · ${G.avs[i]} ${esc(G.names[i])} · ${ROLE[r].name}</span><ul class="plain">`;
   for (const hr of G.wake[i]){
     const o = awakeWith(i,hr);
     h += `<li>🕐 ساعت ${fa(hr)} بیدار شدی. ${o.length ? 'هم‌ساعت‌هایت: '+list(o)+'.' : 'کسی بیدار نبود؛ تنها بودی.'}</li>`;
@@ -204,16 +430,16 @@ function nightView(){
   if (!isT && canPeek(i)){
     if (G.peek[i]===undefined){
       h += `<div class="note">تنها بودی؛ می‌توانی تاس یک نفر را ببینی:</div>` +
-        G.names.map((_,j)=> j===i ? '' : `<button class="opt" data-act="peek" data-v="${j}">${esc(G.names[j])}</button>`).join('') +
+        G.names.map((_,j)=> j===i ? '' : `<button class="opt" data-act="peek" data-v="${j}">${G.avs[j]} ${esc(G.names[j])}</button>`).join('') +
         `<button class="btn ghost" data-act="peek" data-v="-1">نمی‌خواهم ببینم</button>`;
       ready = false;
     } else if (G.peek[i]>=0){
       const j = G.peek[i], d = G.dice[j][0];
       h += `<div class="note">تاس ${nm(j)}: <span class="die" style="font-size:34px;vertical-align:middle">${DIE[d-1]}</span> (ساعت ${fa(d)})</div>`;
     }
-  } else if (!isT && G.n===4 ) {
+  } else if (!isT && G.n===4) {
     h += `<p class="dim">در حالت ۴ نفره دیدن تاس دیگران مجاز نیست.</p>`;
-  } else if (!isT && !canPeek(i) && G.wake[i].some(x=>awakeWith(i,x).length)) {
+  } else if (!isT && G.wake[i].some(x=>awakeWith(i,x).length)) {
     h += `<p class="dim">هم‌ساعت داشتی، پس کاری نمی‌کنی.</p>`;
   }
   if (isT && G.n>=5){
@@ -223,11 +449,11 @@ function nightView(){
       h += `<div class="note">کسی تو را ندید؛ پیرو نداری.</div>`;
     } else {
       h += `<div class="note">${G.n===5?'کسی که دیدت پیرو تو می‌شود':`${fa(k)} پیرو انتخاب کن`}:</div>` +
-        cand.map(j=>`<button class="opt ${G.pick.includes(j)?'sel':''}" data-act="pick" data-v="${j}">${esc(G.names[j])}</button>`).join('');
+        cand.map(j=>`<button class="opt ${G.pick.includes(j)?'sel':''}" data-act="pick" data-v="${j}">${G.avs[j]} ${esc(G.names[j])}</button>`).join('');
       ready = G.pick.length===k;
     }
   }
-  h += `<button class="btn" data-act="nextNight" ${ready?'':'disabled'}>پنهان کن و ادامه بده</button></div>`;
+  h += `<button class="btn" data-act="nextNight" ${ready?'':'disabled'}>گزارش را دیدم؛ پنهان کن</button></div>`;
   return h;
 }
 
@@ -246,7 +472,7 @@ function noteView(){
     else body = `تو پیرو شدی. دزد ${nm(G.thief)} است و پیرو دیگر ${list(other)}.`;
     if (r==='fall') body += ' ولی هنوز فقط با گرفتن بیشترین رأی تنها برنده‌ای.';
   } else body = 'چیز تازه‌ای برای تو اتفاق نیفتاد.';
-  return `<div class="card"><span class="tag">☀️ پایان شب · ${esc(G.names[i])}</span>
+  return `<div class="card"><span class="tag">☀️ پایان شب · ${G.avs[i]} ${esc(G.names[i])}</span>
     <div class="note">${body}</div><button class="btn" data-act="nextNote">پنهان کن و ادامه بده</button></div>`;
 }
 
@@ -254,129 +480,203 @@ function dayView(){
   const m = Math.floor(G.left/60), s = G.left%60;
   return `<div class="card center"><div class="big">☀️</div><h2>روز شد! بحث کنید</h2>
     <p class="dim">هر چیزی بگویید، ولی نقش یا تاس خود را نشان ندهید.</p>
+    <div class="pgrid">${G.names.map((_,j)=>`<div><span>${G.avs[j]}</span>${esc(G.names[j])}</div>`).join('')}</div>
     <div class="clock" id="clock">${fa(m)}:${fa(String(s).padStart(2,'0'))}</div>
-    <div class="row"><button class="btn ghost" data-act="more">+۳۰ ثانیه</button><button class="btn" data-act="toVote">رأی‌گیری</button></div></div>`;
+    <div class="row"><button class="btn ghost sm" data-act="more">+۳۰ ثانیه</button><button class="btn ghost sm" data-act="pause">${G.paused?'ادامه':'توقف'}</button></div>
+    <button class="btn" data-act="toVote">رفتن به رأی‌گیری</button></div>`;
 }
 
 function voteView(){
   const i = G.i;
-  if (G.step==='pass') return passView(i, 'به مظنونت رأی بده.');
-  return `<div class="card"><span class="tag">🗳 رأی · ${esc(G.names[i])}</span><h2>به چه کسی رأی می‌دهی؟</h2>` +
-    G.names.map((_,j)=> j===i ? '' : `<button class="opt ${G.sel===j?'sel':''}" data-act="sel" data-v="${j}">${esc(G.names[j])}</button>`).join('') +
+  if (G.step==='pass') return passView(i, 'به مظنونت رأی بده. رأی‌ها تا پایان مخفی می‌ماند.');
+  return `<div class="card"><span class="tag">🗳 رأی · ${G.avs[i]} ${esc(G.names[i])}</span><h2>به چه کسی رأی می‌دهی؟</h2>` +
+    G.names.map((_,j)=> j===i ? '' : `<button class="opt ${G.sel===j?'sel':''}" data-act="sel" data-v="${j}">${G.avs[j]} ${esc(G.names[j])}</button>`).join('') +
     `<button class="btn" data-act="cast" ${G.sel===null?'disabled':''}>ثبت رأی</button></div>`;
 }
 
+function logHtml(){
+  const items = [], byH = {};
+  G.log.forEach(e=>{ if (e.k==='wake'||e.k==='steal') (byH[e.h] = byH[e.h] || []).push(e); });
+  for (let h=1; h<=6; h++) (byH[h]||[]).forEach(e=>{
+    if (e.k==='wake') items.push(`🕐 ساعت ${fa(h)}: ${list(e.p)} بیدار بودند.`);
+    else items.push(`🧀 ${nm(e.who)} پنیر را برداشت${e.w.length?' و '+list(e.w)+' او را دیدند':''}.`);
+  });
+  G.log.filter(e=>e.k==='peek').forEach(e=>items.push(`👁 ${nm(e.who)} تاس ${nm(e.t)} را دید: ${DIE[e.d-1]}`));
+  const f = G.log.find(e=>e.k==='fol');
+  if (f && f.p.length) items.push(`🤝 پیروهای دزد: ${list(f.p)}`);
+  return `<ul class="plain">${items.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+}
+
 function resultView(){
-  const cnt = G.names.map(()=>0); G.votes.forEach(v=>cnt[v]++);
-  const mx = Math.max(...cnt), top = cnt.map((c,j)=>c===mx?j:-1).filter(j=>j>=0);
-  const fallIdx = G.roles.indexOf('fall');
-  let banner, sub;
-  if (fallIdx>=0 && top.includes(fallIdx)){ banner='🤕 موش بدشانس برنده شد!'; sub=`${nm(fallIdx)} بیشترین رأی را گرفت و تنها برنده است.`; }
-  else if (top.includes(G.thief)){ banner='😴 موش‌ها بردند!'; sub=`دزد پنیر ${nm(G.thief)} لو رفت.`; }
-  else { banner='🧀 دزد و پیروها بردند!'; sub=`دزد پنیر ${nm(G.thief)} بود و لو نرفت.`; }
-  const rows = G.names.map((_,j)=>`<tr><td>${esc(G.names[j])}</td>
+  const R = G.res, T = G.thief;
+  const banner = R.win==='fall' ? '🤕 موش بدشانس برنده شد!' : R.win==='sleepy' ? '😴 موش‌ها بردند!' : '🧀 دزد و پیروها بردند!';
+  const sub = R.win==='fall' ? `${nm(R.fi)} بیشترین رأی را گرفت و تنها برنده است.`
+    : R.win==='sleepy' ? `دزد پنیر ${nm(T)} لو رفت.` : `دزد پنیر ${nm(T)} بود و لو نرفت.`;
+  const rows = G.names.map((_,j)=>`<tr><td>${G.avs[j]} ${esc(G.names[j])}${R.winners.includes(j)?' 🏆':''}</td>
     <td><span class="pill ${ROLE[G.roles[j]].cls}">${ROLE[G.roles[j]].name}</span>${G.followers.includes(j)?' <span class="pill fol">پیرو</span>':''}</td>
-    <td>${G.dice[j].map(d=>DIE[d-1]).join(' ')}</td><td>${fa(cnt[j])}${top.includes(j)?' ★':''}</td></tr>`).join('');
+    <td>${G.dice[j].map(d=>DIE[d-1]).join(' ')}</td><td>${fa(R.cnt[j])}${R.top.includes(j)?' ★':''}</td></tr>`).join('');
+  const votes = G.votes.map((v,j)=>`<li>${nm(j)} ← ${nm(v)}</li>`).join('');
+  const ach = (G.newAch||[]).map(({name,id})=>{ const d = ACH.find(x=>x.id===id); return `<li>${d.e} <b>${esc(name)}</b>: ${d.t}</li>`; }).join('');
   return `<div class="card center"><div class="win">${banner}</div><p>${sub}</p></div>
-    <div class="card"><table><tr><th>بازیکن</th><th>نقش</th><th>تاس</th><th>رأی</th></tr>${rows}</table>
-    <p class="dim" style="font-size:14px">★ = بیشترین رأی. در تساوی، نقش همه‌ی افراد مساوی آشکار می‌شود.</p></div>
-    <button class="btn" data-act="again">بازی دوباره (همین بازیکن‌ها)</button>
+    <div class="card"><h3>نقش‌ها</h3><table><tr><th>بازیکن</th><th>نقش</th><th>تاس</th><th>رأی</th></tr>${rows}</table>
+    <p class="dim" style="font-size:14px">★ = بیشترین رأی. در تساوی، نقش همه‌ی افراد مساوی آشکار می‌شود. 🏆 = برنده.</p></div>
+    <div class="card"><h3>اتفاقات مهم شب</h3>${logHtml()}</div>
+    <div class="card"><h3>رأی‌گیری</h3><ul class="plain">${votes}</ul></div>
+    ${ach ? `<div class="card"><h3>🏅 دستاورد جدید</h3><ul class="plain">${ach}</ul></div>` : ''}
+    <button class="btn" data-act="again">دور جدید با همین بازیکنان</button>
     <button class="btn ghost" data-act="home">صفحه‌ی اصلی</button>`;
 }
 
 /* ---------- render ---------- */
+const TITLES = { setup:'بازی جدید', rules:'راهنما', settings:'تنظیمات', history:'تاریخچه', stats:'آمار', ach:'دستاوردها' };
 function render(){
-  if (timer && !(G && G.phase==='day')){ clearInterval(timer); timer = null; }
-  quitBtn.hidden = !G;
+  if (timer && !(G && G.phase==='day' && !G.paused)){ clearInterval(timer); timer = null; }
+  if (introT && !(G && G.phase==='intro')){ clearInterval(introT); introT = null; }
   let html;
-  if (!G) html = homeView();
-  else switch (G.phase){
-    case 'deal': html = dealView(); break;
-    case 'night': html = nightView(); break;
-    case 'note': html = noteView(); break;
-    case 'day': html = dayView(); break;
-    case 'vote': html = voteView(); break;
-    case 'result': html = resultView(); break;
+  if (G){
+    switch (G.phase){
+      case 'deal': html = dealView(); break;
+      case 'intro': html = introView(); break;
+      case 'night': html = nightView(); break;
+      case 'note': html = noteView(); break;
+      case 'day': html = dayView(); break;
+      case 'vote': html = voteView(); break;
+      default: html = resultView();
+    }
+    navBtn.hidden = false; navBtn.textContent = 'خروج'; navBtn.dataset.act = 'quitAsk';
+  } else {
+    html = { home:homeView, setup:setupView, rules:rulesView, settings:settingsView, history:historyView, stats:statsView, ach:achView }[scr]();
+    navBtn.hidden = scr==='home'; navBtn.textContent = '‹ بازگشت'; navBtn.dataset.act = 'home';
   }
-  if (quitAsk) html += `<div class="overlay"><div class="card center"><h2>از بازی خارج می‌شوی؟</h2><p class="dim">بازی فعلی از بین می‌رود.</p>
+  if (quitAsk) html += `<div class="overlay"><div class="card center"><h2>از بازی خارج می‌شوی؟</h2><p class="dim">بازی فعلی ذخیره نمی‌شود.</p>
     <div class="row"><button class="btn ghost" data-act="quitNo">ادامه</button><button class="btn" data-act="quitYes">خروج</button></div></div></div>`;
   $app.innerHTML = html;
   window.scrollTo(0,0);
-  if (G && G.phase==='day' && !timer) startTimer();
+  if (G && G.phase==='day' && !G.paused && !timer) startTimer();
+  if (G && G.phase!=='result') save('game', G);
+  syncMusic();
 }
 
+function clockText(){ const m = Math.floor(G.left/60), s = G.left%60; return fa(m)+':'+fa(String(s).padStart(2,'0')); }
 function startTimer(){
   timer = setInterval(()=>{
     if (G.left>0) G.left--;
-    const el = document.getElementById('clock');
-    if (el){ const m=Math.floor(G.left/60), s=G.left%60; el.textContent = fa(m)+':'+fa(String(s).padStart(2,'0')); }
-    if (G.left===0){ clearInterval(timer); timer=null; try{ navigator.vibrate && navigator.vibrate(300); }catch(e){} }
-  },1000);
+    const el = document.getElementById('clock'); if (el) el.textContent = clockText();
+    save('game', G);
+    if (G.left===0){ clearInterval(timer); timer = null; try{ navigator.vibrate && navigator.vibrate(300); }catch(e){} fx('wake'); }
+  }, 1000);
+}
+function introTick(){
+  G.introH++;
+  if (G.introH>=7){ clearInterval(introT); introT = null; G.introRun = false; fx('wake'); } else fx('tick');
+  render();
 }
 
+/* ---------- privacy: cover secrets when the screen is left ---------- */
+function cover(){
+  if (G && G.step==='show' && ['deal','night','note','vote'].includes(G.phase)){ G.step = 'pass'; G.seen = false; G.sel = null; render(); }
+}
+function trapBack(){ try{ if (location.hash!=='#game') history.pushState(null,'','#game'); }catch(e){} }
+document.addEventListener('visibilitychange', ()=>{
+  if (document.hidden){ cover(); if (musicT){ clearInterval(musicT); musicT = null; } }
+  else syncMusic();
+});
+window.addEventListener('pagehide', cover);
+window.addEventListener('popstate', ()=>{ if (G){ cover(); trapBack(); } });
+
 /* ---------- flow ---------- */
-function advance(phase, after){
+function advance(after){
   G.i++;
-  if (G.i >= G.n){ after(); }
-  else { G.step='pass'; G.seen=false; G.sel=null; }
+  if (G.i >= G.n) after();
+  else { G.step = 'pass'; G.seen = false; G.sel = null; }
 }
 const A = {
-  inc(){ if(cfg.n<8){ cfg.n++; } render(); },
-  dec(){ if(cfg.n>4){ cfg.n--; } render(); },
+  to(v){ scr = v; wipeAsk = false; render(); },
+  home(){ G = null; scr = 'home'; wipeAsk = false; render(); },
+  inc(){ if (cfg.n<8) cfg.n++; render(); },
+  dec(){ if (cfg.n>4) cfg.n--; render(); },
+  av(v){
+    v = +v; const used = new Set(cfg.avs.slice(0,cfg.n).filter((_,k)=>k!==v));
+    let k = AV.indexOf(cfg.avs[v]);
+    for (let s=0; s<AV.length; s++){ k = (k+1)%AV.length; if (!used.has(AV[k])) break; }
+    cfg.avs[v] = AV[k]; save('cfg', cfg); render();
+  },
+  shuf(){
+    const n = cfg.n, idx = shuffle([...Array(n).keys()]);
+    const nn = idx.map(k=>cfg.names[k]), aa = idx.map(k=>cfg.avs[k]);
+    nn.forEach((s,k)=>{ cfg.names[k] = s; cfg.avs[k] = aa[k]; });
+    save('cfg', cfg); render();
+  },
   start,
-  go(){ G.step='show'; render(); },
-  reveal(){ G.seen=true; render(); },
-  choose(v){ G.wake[G.i]=[+v]; render(); },
+  resume(){
+    G = savedGame; savedGame = null; G.step = 'pass'; G.seen = false; G.sel = null;
+    if (G.phase==='intro'){ G.introH = 0; G.introRun = false; }
+    trapBack(); render();
+  },
+  discard(){ drop('game'); savedGame = null; render(); },
+  go(){ G.step = 'show'; render(); },
+  reveal(){ G.seen = true; fx('dice'); render(); },
+  choose(v){ G.wake[G.i] = [+v]; render(); },
   nextDeal(){
-    advance('deal', ()=>{ G.phase='night'; G.i=0; G.step='pass'; G.seen=false; });
+    advance(()=>{ G.phase = 'intro'; G.introH = 0; G.introRun = false; G.i = 0; G.step = 'pass'; G.seen = false; G.log = buildLog(); });
     render();
   },
-  peek(v){ G.peek[G.i]=+v; render(); },
+  introStart(){
+    ac(); fx('wake'); G.introRun = true; G.introH = 1; fx('tick');
+    introT = setInterval(introTick, set.hourSec*1000); render();
+  },
+  introSkip(){ if (introT){ clearInterval(introT); introT = null; } G.introRun = false; G.introH = 7; render(); },
+  introDone(){ G.phase = 'night'; G.i = 0; G.step = 'pass'; G.seen = false; render(); },
+  peek(v){
+    v = +v; G.peek[G.i] = v;
+    if (v>=0) G.log.push({k:'peek', who:G.i, t:v, d:G.dice[v][0]});
+    render();
+  },
   pick(v){
-    v=+v; const {k}=pickInfo(); const p=G.pick;
-    if (p.includes(v)) G.pick = p.filter(x=>x!==v); else if (p.length<k) p.push(v); else if (k===1) G.pick=[v];
+    v = +v; const {k} = pickInfo(), p = G.pick;
+    if (p.includes(v)) G.pick = p.filter(x=>x!==v); else if (p.length<k) p.push(v); else if (k===1) G.pick = [v];
     render();
   },
   nextNight(){
-    if (G.roles[G.i]==='thief') G.followers = G.pick.slice();
-    advance('night', ()=>{
-      G.i=0; G.step='pass';
-      if (G.n>=5) G.phase='note'; else G.phase='day';
-    });
+    if (G.roles[G.i]==='thief'){ G.followers = G.pick.slice(); if (G.n>=5) G.log.push({k:'fol', p:G.followers.slice()}); }
+    advance(()=>{ G.i = 0; G.step = 'pass'; G.phase = G.n>=5 ? 'note' : 'day'; });
     render();
   },
-  nextNote(){
-    advance('note', ()=>{ G.phase='day'; });
-    render();
-  },
-  more(){ G.left += 30; if(!timer) startTimer(); const el=document.getElementById('clock'); if(el){const m=Math.floor(G.left/60),s=G.left%60; el.textContent=fa(m)+':'+fa(String(s).padStart(2,'0'));} },
-  toVote(){ G.phase='vote'; G.i=0; G.step='pass'; G.sel=null; render(); },
-  sel(v){ G.sel=+v; render(); },
+  nextNote(){ advance(()=>{ G.phase = 'day'; }); render(); },
+  more(){ G.left += 30; if (!timer && !G.paused && G.phase==='day') startTimer(); const el = document.getElementById('clock'); if (el) el.textContent = clockText(); },
+  pause(){ G.paused = !G.paused; render(); },
+  toVote(){ G.phase = 'vote'; G.i = 0; G.step = 'pass'; G.sel = null; render(); },
+  sel(v){ G.sel = +v; render(); },
   cast(){
-    G.votes[G.i]=G.sel;
-    advance('vote', ()=>{ G.phase='result'; });
+    G.votes[G.i] = G.sel;
+    advance(()=>{ finish(); });
     render();
   },
   again(){ start(); },
-  home(){ G=null; render(); },
-  quitAsk(){ quitAsk=true; render(); },
-  quitNo(){ quitAsk=false; render(); },
-  quitYes(){ quitAsk=false; G=null; render(); }
+  quitAsk(){ quitAsk = true; render(); },
+  quitNo(){ quitAsk = false; render(); },
+  quitYes(){ quitAsk = false; drop('game'); savedGame = null; G = null; scr = 'home'; render(); },
+  wipeAsk(){ wipeAsk = true; render(); },
+  wipeNo(){ wipeAsk = false; render(); },
+  wipeYes(){ drop('hist'); drop('stats'); drop('ach'); wipeAsk = false; render(); }
 };
 
+navBtn.addEventListener('click', ()=>{ const f = A[navBtn.dataset.act]; if (f) f(); });
 document.addEventListener('click', e=>{
-  const b = e.target.closest('[data-act]');
+  const b = e.target.closest('#app [data-act]');
   if (!b || b.disabled) return;
+  if (set.sfx || set.music) ac();
   const f = A[b.dataset.act]; if (f) f(b.dataset.v);
 });
 document.addEventListener('input', e=>{
   const t = e.target;
-  if (t.dataset.name!==undefined) cfg.names[+t.dataset.name] = t.value;
+  if (t.dataset.name!==undefined){ cfg.names[+t.dataset.name] = t.value; save('cfg', cfg); }
 });
 document.addEventListener('change', e=>{
   const t = e.target;
-  if (t.hasAttribute('data-fall')) cfg.fall = t.checked;
-  if (t.hasAttribute('data-talk')) cfg.talk = +t.value;
+  if (t.hasAttribute('data-fall')){ cfg.fall = t.checked; save('cfg', cfg); }
+  if (t.dataset.set){ set[t.dataset.set] = t.checked; save('set', set); if (set.music||set.sfx) ac(); render(); }
+  if (t.dataset.setnum){ set[t.dataset.setnum] = +t.value; save('set', set); }
 });
 render();
 </script>
