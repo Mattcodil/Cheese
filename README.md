@@ -4,8 +4,12 @@ A pass-the-phone prototype of a social-deduction game inspired by the board game
 
 Single-file web app: open `index.html` in a mobile browser.
 
-## Screens
-Home → New game (players, mouse avatars, passing order) → Role & dice reveal → Night (hour announcements, private reports) → Day (discussion timer) → Secret vote → Result (winner, roles, night events, votes, rematch).
+## Flow (narrator-driven)
+Home → New game → Role & dice reveal (pass the phone) → **Night** → **Day** → Secret vote → Result.
+
+Night and Day are one continuous cinematic scene run by a narrator (Game Master): a big animated clock, moonlight, sleeping mice that wake up when their hour is called, the cheese flying to the thief, followers being chosen, and a sunrise. No text reports: what each awake mouse sees is on the stage, the way it would be at a real table.
+The narrator speaks with the Web Speech API when a Persian voice is installed on the device, and always shows subtitles.
+The scene layer (`Stage`) is isolated so it can later be replaced by a real 3D scene.
 Also: rules guide, settings, history, stats, achievements.
 
 ## Rules implemented

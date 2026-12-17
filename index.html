@@ -67,7 +67,7 @@ label.sw.off{opacity:.4}
 ul.plain{list-style:none;padding:0;margin:8px 0}
 ul.plain li{padding:8px 0;border-bottom:1px solid var(--line)}
 ul.plain li:last-child{border:0}
-.clock{font-size:64px;font-weight:800;letter-spacing:2px;direction:ltr;color:var(--cheese)}
+.clock{font-size:56px;font-weight:800;letter-spacing:2px;direction:ltr;color:var(--cheese);line-height:1.2}
 .win{font-size:26px;font-weight:800;margin:6px 0}
 table{width:100%;border-collapse:collapse;font-size:15px}
 td,th{padding:7px 4px;text-align:right;border-bottom:1px solid var(--line)}
@@ -75,18 +75,9 @@ th{color:var(--dim);font-weight:600}
 .pill{padding:1px 9px;border-radius:99px;font-size:13px;white-space:nowrap}
 .pill.thief{background:#5a2a36;color:#ffb3b3}.pill.sleepy{background:#1f4a3d;color:#a6f0cf}
 .pill.fall{background:#5a4a1c;color:#ffe08a}.pill.fol{background:#5a2a36;color:#ffb3b3}
-.overlay{position:fixed;inset:0;background:rgba(10,10,25,.8);display:flex;align-items:center;justify-content:center;padding:20px;z-index:5}
+.overlay{position:fixed;inset:0;background:rgba(10,10,25,.8);display:flex;align-items:center;justify-content:center;padding:20px;z-index:9}
 .overlay .card{max-width:380px;width:100%}
 .note{border-right:4px solid var(--cheese);padding:4px 12px;margin:10px 0;background:rgba(255,255,255,.04);border-radius:8px}
-.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
-.pgrid div{background:var(--card2);border-radius:14px;padding:8px 2px;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pgrid span{display:block;font-size:30px;line-height:1.2}
-.order{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0;color:var(--dim);font-size:14px}
-.order b{background:var(--card2);color:var(--ink);padding:2px 10px;border-radius:99px;font-weight:600}
-.hour{font-size:96px;font-weight:800;color:var(--cheese);animation:pop .7s ease-out both}
-@keyframes pop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}
-.moon{animation:float 3s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-8px)}}
 .menu .btn{text-align:right;display:flex;align-items:center;gap:10px}
 .menu .btn small{display:block;font-weight:400;opacity:.75;font-size:13px}
 .badge{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -94,7 +85,58 @@ th{color:var(--dim);font-weight:600}
 .badge .e{font-size:32px}
 .badge.locked{opacity:.4}
 .good{color:var(--good)}.bad{color:var(--bad)}
-@media (prefers-reduced-motion:reduce){.hour,.moon{animation:none}}
+.order{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0;color:var(--dim);font-size:14px}
+.order b{background:var(--card2);color:var(--ink);padding:2px 10px;border-radius:99px;font-weight:600}
+
+/* ---------- cinematic stage ---------- */
+.stage{position:fixed;inset:0;z-index:3;background:#1b1640;transition:background 4s;overflow:hidden}
+.stage.dawn{background:#43304f}
+#scene{position:absolute;inset:0;width:100%;height:100%}
+.wall{fill:#1b1640;transition:fill 4s}.stage.dawn .wall{fill:#43304f}
+.floor{fill:#2a2050;transition:fill 4s}.stage.dawn .floor{fill:#5a3d55}
+.sky{fill:#0b0f2b;transition:fill 4s}.stage.dawn .sky{fill:#ff9f68}
+.beam{fill:#bcd0ff;opacity:.10;transition:opacity 4s,fill 4s}.stage.dawn .beam{fill:#ffcf85;opacity:.24}
+.moon{transition:opacity 3s,transform 4s}.stage.dawn .moon{opacity:0;transform:translateY(60px)}
+.sun{opacity:0;transform:translateY(70px);transition:opacity 4s,transform 5s}.stage.dawn .sun{opacity:1;transform:translateY(0)}
+.star{animation:tw 2.4s ease-in-out infinite}.star:nth-child(2n){animation-delay:.8s}.star:nth-child(3n){animation-delay:1.5s}
+.stage.dawn .star{opacity:0}
+@keyframes tw{50%{opacity:.25}}
+.glow{animation:glow 3s ease-in-out infinite}
+@keyframes glow{50%{opacity:.55}}
+#hh{transform-origin:150px 215px;transition:transform 1.4s cubic-bezier(.3,1.5,.5,1)}
+#mh{transform-origin:150px 215px;transition:transform .35s ease-out}
+#cheese{transition:transform 1.5s ease-in-out,opacity .6s}
+#bub{transition:opacity .4s}
+.mouse{cursor:default}
+.mouse .open{display:none}
+.mouse.awake .open{display:inline}.mouse.awake .closed{display:none}.mouse.awake .zz{display:none}
+.mouse .ring{opacity:0}
+.mouse.awake .ring{opacity:.35}
+.mouse.pickable{cursor:pointer}.mouse.pickable .ring{opacity:1;animation:glow 1s infinite}
+.mouse.picked .ring{opacity:1;stroke:#5fd3a0}
+.mouse .body{transform-box:fill-box;transform-origin:center;animation:breath 3.2s ease-in-out infinite}
+.mouse.awake{animation:hop 1.4s ease-in-out infinite}
+@keyframes breath{50%{transform:scale(1.04)}}
+@keyframes hop{50%{transform:translateY(-4px)}}
+.zz{animation:zz 2.6s ease-in infinite}
+@keyframes zz{0%{opacity:0;transform:translateY(6px)}30%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
+#hud{position:absolute;left:56px;top:calc(env(safe-area-inset-top) + 12px);font-size:34px;font-weight:800;color:var(--cheese);text-shadow:0 2px 12px #000a}
+#sub{position:absolute;left:0;right:0;bottom:0;padding:34px 18px calc(env(safe-area-inset-bottom) + 18px);text-align:center;font-size:20px;font-weight:600;
+  background:linear-gradient(transparent,rgba(5,5,20,.85) 60%);min-height:96px;pointer-events:none}
+#ovl{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 92px);padding:0 16px;display:flex;justify-content:center}
+#ovl.mid{top:0;bottom:0;align-items:center}
+.panel{background:rgba(31,35,64,.94);border:1px solid var(--line);border-radius:20px;padding:16px;max-width:380px;width:100%;text-align:center}
+.panel .btn{margin-top:10px}
+.stage .x{position:absolute;left:10px;top:calc(env(safe-area-inset-top) + 10px);width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.4);color:#fff;font-size:18px;cursor:pointer;z-index:2}
+.flip{display:inline-block;width:120px;height:150px;margin:8px;perspective:600px}
+.flip>div{position:absolute;inset:0;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;backface-visibility:hidden;font-size:46px;border:2px solid var(--line);background:var(--card2)}
+.flip{position:relative}
+.flip .f{animation:fl1 .8s 1.6s forwards}.flip .b{transform:rotateY(180deg);animation:fl2 .8s 1.6s forwards}
+.flip .b span,.flip .f span{font-size:14px}
+@keyframes fl1{to{transform:rotateY(180deg)}}@keyframes fl2{to{transform:rotateY(360deg)}}
+.fadein{opacity:0;animation:fi .8s 2.6s forwards}
+@keyframes fi{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.mouse.awake,.mouse .body,.zz,.glow,.star{animation:none}}
 </style>
 </head>
 <body>
@@ -112,8 +154,10 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const rnd = n => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; };
 function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=rnd(i+1); [a[i],a[j]]=[a[j],a[i]]; } return a; }
 const fa = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+const HW = ['','یک','دو','سه','چهار','پنج','شش'];
 const DIE = '⚀⚁⚂⚃⚄⚅';
 const AV = ['🐭','🐹','🐰','🐱','🦔','🐿️','🦫','🐻'];
+const MC = ['#c9b8a8','#f2c6b4','#bfc7d5','#e8d9a8','#c5a58c','#dcdcdc','#e3b7c9','#b8d8c8'];
 const ROLE = {
   thief:  {name:'دزد پنیر',      emoji:'🐭', cls:'thief'},
   sleepy: {name:'موش خواب‌آلود', emoji:'😴', cls:'sleepy'},
@@ -127,22 +171,24 @@ const ACH = [
   {id:'scapegoat', e:'🐑', t:'قربانی بی‌گناه', d:'بی‌گناه بودی ولی بیشترین رأی را گرفتی.'},
   {id:'lone',      e:'🤕', t:'تک‌رو',          d:'به‌عنوان موش بدشانس بیشترین رأی را گرفتی.'}
 ];
+const WIN = [0,5,8,11];            // seconds each hour stays open, by pace setting
 
 /* ---------- storage (always optional) ---------- */
-const LS = 'cheese-thief-v2:';
+const LS = 'cheese-thief-v3:';
 function load(k, def){ try{ const v = localStorage.getItem(LS+k); return v ? JSON.parse(v) : def; }catch(e){ return def; } }
 function save(k, v){ try{ localStorage.setItem(LS+k, JSON.stringify(v)); }catch(e){} }
 function drop(k){ try{ localStorage.removeItem(LS+k); }catch(e){} }
 
-const set = Object.assign({ music:false, sfx:true, hist:true, stats:true, ach:true, talk:180, hourSec:2 }, load('set', {}));
+const set = Object.assign({ voice:true, music:false, sfx:true, hist:true, stats:true, ach:true, talk:180, pace:2 }, load('set', {}));
 const cfg = Object.assign({ n:6, fall:false, names:Array.from({length:8},(_,i)=>'بازیکن '+fa(i+1)), avs:AV.slice() }, load('cfg', {}));
 if (!Array.isArray(cfg.names) || cfg.names.length<8) cfg.names = Array.from({length:8},(_,i)=>'بازیکن '+fa(i+1));
 if (!Array.isArray(cfg.avs) || cfg.avs.length<8) cfg.avs = AV.slice();
 
-let G = null, scr = 'home', timer = null, introT = null, quitAsk = false, wipeAsk = false;
+let G = null, scr = 'home', timer = null, quitAsk = false, wipeAsk = false;
 let savedGame = load('game', null);
+if (savedGame && savedGame.v!==3) savedGame = null;
 
-/* ---------- audio (synthesized, optional) ---------- */
+/* ---------- audio ---------- */
 let AC = null;
 function ac(){
   try{
@@ -164,9 +210,9 @@ function tone(f, d=0, dur=.2, type='sine', vol=.1){
 }
 const FX = {
   dice(){ for(let k=0;k<6;k++) tone(140+rnd(260), k*.06, .05, 'square', .05); },
-  tick(){ tone(1000, 0, .06, 'square', .05); },
-  wake(){ tone(392, 0, .15, 'triangle', .1); tone(523, .12, .25, 'triangle', .1); },
-  cheese(){ tone(660, 0, .1, 'triangle', .1); tone(880, .1, .1, 'triangle', .1); tone(1175, .2, .3, 'triangle', .1); },
+  tick(){ tone(1000, 0, .05, 'square', .035); },
+  hour(){ tone(196, 0, .5, 'triangle', .09); tone(147, .05, .7, 'triangle', .07); },
+  dawn(){ [392,494,587,784].forEach((f,k)=>tone(f, k*.35, .9, 'sine', .08)); },
   win(){ [523,659,784,1047].forEach((f,k)=>tone(f, k*.12, .3, 'triangle', .1)); }
 };
 function fx(n){ if (set.sfx && AC) { try{ FX[n](); }catch(e){} } }
@@ -174,16 +220,56 @@ function fx(n){ if (set.sfx && AC) { try{ FX[n](); }catch(e){} } }
 let musicMode = null, musicT = null;
 const PENT = [262,294,330,392,440,523];
 function syncMusic(){
-  const want = set.music ? (G && ['intro','night','note'].includes(G.phase) ? 'night' : 'day') : null;
+  const want = set.music ? (G && G.phase==='night' ? 'night' : 'day') : null;
   if (want===musicMode && (musicT || !want)) return;
   if (musicT){ clearInterval(musicT); musicT = null; }
   musicMode = want;
   if (!want || !AC || document.hidden) return;
   musicT = setInterval(()=>{
-    if (want==='day') tone(PENT[rnd(PENT.length)], 0, .9, 'sine', .035);
-    else { tone(rnd(2)?110:130.8, 0, 1.6, 'triangle', .05); if(!rnd(3)) tone(466, .3, .8, 'sine', .02); }
+    if (want==='day') tone(PENT[rnd(PENT.length)], 0, .9, 'sine', .03);
+    else { tone(rnd(2)?110:130.8, 0, 1.6, 'triangle', .045); if(!rnd(3)) tone(466, .3, .8, 'sine', .018); }
   }, want==='day' ? 650 : 1000);
 }
+
+/* ---------- narrator (voice + subtitles) ---------- */
+const hasTTS = () => typeof speechSynthesis !== 'undefined' && typeof SpeechSynthesisUtterance !== 'undefined';
+function voiceFa(){
+  try{ return hasTTS() ? (speechSynthesis.getVoices().find(v=>/^fa/i.test(v.lang)) || null) : null; }catch(e){ return null; }
+}
+function speak(text, onend){
+  const v = set.voice ? voiceFa() : null;
+  if (!v) return false;
+  try{
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.voice = v; u.lang = v.lang; u.rate = .92;
+    u.onend = onend; u.onerror = onend;
+    speechSynthesis.speak(u);
+    return true;
+  }catch(e){ return false; }
+}
+const CANCEL = { cancel:true };
+let DIR = null;                          // active night director
+function newDir(){ cancelDir(); DIR = { dead:false, rej:null, follow:null }; return DIR; }
+function cancelDir(){
+  if (DIR){ DIR.dead = true; if (DIR.rej) DIR.rej(CANCEL); }
+  DIR = null;
+  try{ if (hasTTS()) speechSynthesis.cancel(); }catch(e){}
+  if (G) G.ui = null;
+}
+function w(ms, d){ return new Promise((res,rej)=>{ d.rej = rej; setTimeout(()=> d.dead ? rej(CANCEL) : res(), ms); }); }
+function say(text, d){
+  Stage.sub(text);
+  return new Promise((res,rej)=>{
+    d.rej = rej;
+    let fin = false;
+    const done = () => { if (fin) return; fin = true; d.dead ? rej(CANCEL) : res(); };
+    const est = Math.max(1400, text.split(' ').length*420 + 500);
+    if (speak(text, ()=>setTimeout(done,250))){ setTimeout(done, est+6000); return; }
+    setTimeout(done, est);
+  });
+}
+function narrate(text){ Stage.sub(text); speak(text, ()=>{}); }
 
 /* ---------- game setup ---------- */
 function start(){
@@ -196,15 +282,15 @@ function start(){
   shuffle(roles);
   const dice = roles.map(()=> n===4 ? [rnd(6)+1, rnd(6)+1] : [rnd(6)+1]);
   const wake = roles.map((r,i)=> r==='thief' ? [...new Set(dice[i])].sort() : (n===4 ? null : [dice[i][0]]));
-  G = { n, names, avs:cfg.avs.slice(0,n), roles, dice, wake, thief:roles.indexOf('thief'), i:0, phase:'deal', step:'pass', seen:false,
-        followers:[], peek:{}, pick:[], pickInit:false, votes:[], sel:null, left:set.talk, paused:false,
-        introH:0, introRun:false, log:[], res:null, newAch:[] };
+  G = { v:3, n, names, avs:cfg.avs.slice(0,n), roles, dice, wake, thief:roles.indexOf('thief'), i:0, phase:'deal', step:'pass', seen:false,
+        followers:[], peek:{}, pick:[], pickInit:false, pickDone:false, votes:[], sel:null, left:set.talk, paused:false,
+        nh:1, nstage:'hours', nopened:false, cheeseGone:false, ui:null, daySaid:false,
+        log:[], res:null, newAch:[], rvSaid:false };
   save('cfg', cfg);
-  savedGame = null; trapBack(); render();
+  cancelDir(); savedGame = null; trapBack(); render();
 }
 
 /* ---------- derived info ---------- */
-const awakeWith = (i,h) => G.wake.map((w,j)=> (j!==i && w.includes(h)) ? j : -1).filter(j=>j>=0);
 const thiefWatchers = () => G.wake.map((w,j)=> (j!==G.thief && w.some(h=>G.wake[G.thief].includes(h))) ? j : -1).filter(j=>j>=0);
 function pickInfo(){
   const n = G.n;
@@ -214,11 +300,10 @@ function pickInfo(){
   if (n>=7)  return { cand, k:2 };
   return { cand:[], k:0 };
 }
-const canPeek = i => G.n!==4 && G.roles[i]!=='thief' && G.wake[i].every(h=>awakeWith(i,h).length===0);
 function buildLog(){
   const ev = [];
   for (let h=1; h<=6; h++){
-    const p = G.wake.map((w,j)=>w.includes(h)?j:-1).filter(j=>j>=0);
+    const p = G.wake.map((x,j)=>x.includes(h)?j:-1).filter(j=>j>=0);
     if (p.length) ev.push({k:'wake', h, p});
   }
   ev.push({k:'steal', h:G.wake[G.thief][0], who:G.thief, w:thiefWatchers()});
@@ -237,11 +322,11 @@ function computeResult(){
   return { cnt, top, win, winners, fi };
 }
 function earned(R){
-  const out = [], w = thiefWatchers();
+  const out = [], wt = thiefWatchers();
   G.names.forEach((name,j)=>{
     const add = id => out.push({name, id});
     if (R.win==='sleepy' && R.winners.includes(j) && G.votes[j]===G.thief) add('detective');
-    if (R.win==='sleepy' && R.winners.includes(j) && w.includes(j)) add('witness');
+    if (R.win==='sleepy' && R.winners.includes(j) && wt.includes(j)) add('witness');
     if (R.win==='thief' && j===G.thief) add('master');
     if (R.win==='thief' && G.followers.includes(j)) add('loyal');
     if (R.win==='thief' && R.top.includes(j) && j!==G.thief && !G.followers.includes(j)) add('scapegoat');
@@ -270,7 +355,179 @@ function finish(){
   }
   drop('game'); savedGame = null;
   G.phase = 'result';
-  fx('win');
+}
+
+/* ---------- stage (cinematic scene) ---------- */
+const spread = (k,a,b) => k===1 ? [(a+b)/2] : Array.from({length:k},(_,j)=>a+(b-a)*j/(k-1));
+function seat(i, n){
+  if (n<=4) return [spread(n,70,290)[i], 520, 1];
+  const top = Math.ceil(n/2);
+  if (i<top) return [spread(top,58,302)[i], 468, .82];
+  return [spread(n-top,82,278)[i-top], 548, .96];
+}
+function mouseSvg(i){
+  const [x,y,s] = seat(i, G.n), c = MC[i%8];
+  return `<g transform="translate(${x} ${y}) scale(${s})"><g class="mouse" id="m${i}" data-act="stageTap" data-v="${i}">
+    <ellipse class="ring" cx="0" cy="2" rx="40" ry="34" fill="none" stroke="#ffc83d" stroke-width="3"/>
+    <path d="M26 12 q24 4 28 -16" stroke="${c}" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <circle cx="-17" cy="-26" r="10" fill="${c}"/><circle cx="-17" cy="-26" r="5.5" fill="#f4a9b8"/>
+    <circle cx="17" cy="-26" r="10" fill="${c}"/><circle cx="17" cy="-26" r="5.5" fill="#f4a9b8"/>
+    <ellipse class="body" cx="0" cy="0" rx="27" ry="24" fill="${c}"/>
+    <g class="closed" stroke="#33243a" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M-14 -3 q5 5 10 0"/><path d="M4 -3 q5 5 10 0"/></g>
+    <g class="open"><circle cx="-9" cy="-3" r="4.6" fill="#fff"/><circle cx="9" cy="-3" r="4.6" fill="#fff"/><circle cx="-9" cy="-3" r="2.4" fill="#222"/><circle cx="9" cy="-3" r="2.4" fill="#222"/></g>
+    <ellipse cx="0" cy="7" rx="4" ry="3" fill="#e88a9a"/>
+    <text class="zz" x="24" y="-30" font-size="14" fill="#cfd6ff">z</text>
+    <text x="0" y="-41" text-anchor="middle" font-size="16">${G.avs[i]}</text>
+    <text x="0" y="43" text-anchor="middle" font-size="12" fill="#e9e6ff">${esc(G.names[i])}</text>
+  </g></g>`;
+}
+function clockNums(){
+  let s = '';
+  for (let k=1;k<=12;k++){
+    const a = k*Math.PI/6, x = 150+68*Math.sin(a), y = 215-68*Math.cos(a)+6;
+    s += `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" font-size="17" font-weight="800" fill="#2b2150">${fa(k)}</text>`;
+  }
+  return s;
+}
+function stars(){
+  return [[272,40],[290,34],[312,46],[334,36],[268,70],[326,78],[284,104],[318,112],[300,30]]
+    .map(([x,y])=>`<circle class="star" cx="${x}" cy="${y}" r="1.5" fill="#fff"/>`).join('');
+}
+function stageHtml(dawn){
+  const hour = G.phase==='night' ? Math.min(Math.max(G.nh,1),6) : 6;
+  const cheese = G.cheeseGone || G.phase!=='night';
+  return `<div id="stage" class="stage ${dawn?'dawn':''}">
+  <svg id="scene" viewBox="0 0 360 640" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <defs><clipPath id="wc"><rect x="258" y="24" width="84" height="104" rx="8"/></clipPath></defs>
+    <rect class="wall" width="360" height="640"/>
+    <rect class="floor" y="440" width="360" height="200"/>
+    <g clip-path="url(#wc)"><rect class="sky" x="258" y="24" width="84" height="104"/>${stars()}
+      <g class="moon"><circle cx="300" cy="62" r="19" fill="#f6f1c8"/><circle cx="294" cy="58" r="4" fill="#ddd6a2"/><circle cx="306" cy="68" r="3" fill="#ddd6a2"/></g>
+      <g class="sun"><circle cx="300" cy="104" r="24" fill="#ffd36b"/></g></g>
+    <rect x="258" y="24" width="84" height="104" rx="8" fill="none" stroke="#6b5aa8" stroke-width="5"/>
+    <path d="M300 24 V128 M258 76 H342" stroke="#6b5aa8" stroke-width="3"/>
+    <polygon class="beam glow" points="258,128 342,128 292,470 90,470"/>
+    <g id="clk"><circle cx="150" cy="215" r="99" fill="#120f2e" stroke="#ffc83d" stroke-width="6"/>
+      <circle cx="150" cy="215" r="90" fill="#f5efd9"/>${clockNums()}
+      <line id="hh" x1="150" y1="215" x2="150" y2="162" stroke="#2b2150" stroke-width="8" stroke-linecap="round" style="transform:rotate(${hour*30}deg)"/>
+      <line id="mh" x1="150" y1="215" x2="150" y2="146" stroke="#b02e57" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="150" cy="215" r="7" fill="#ffc83d"/></g>
+    <ellipse cx="180" cy="414" rx="62" ry="11" fill="#5b3a2a"/>
+    <g transform="translate(180 394)"><g id="cheese" style="${cheese?'opacity:0':''}">
+      <path d="M-26 12 L26 12 L26 -2 L-26 -16 Z" fill="#ffc83d" stroke="#e0a216" stroke-width="2"/>
+      <circle cx="-9" cy="3" r="3.4" fill="#e0a216"/><circle cx="9" cy="-1" r="2.6" fill="#e0a216"/><circle cx="16" cy="6" r="2" fill="#e0a216"/></g></g>
+    ${G.names.map((_,i)=>mouseSvg(i)).join('')}
+    <g id="bub" style="opacity:0"><circle r="22" fill="#fff" stroke="#ffc83d" stroke-width="3"/><text id="bubt" text-anchor="middle" y="13" font-size="34" fill="#222">⚀</text></g>
+  </svg>
+  <div id="hud"></div><div id="ovl"></div><div id="sub"></div>
+  <button class="x" data-act="quitAsk" aria-label="خروج">✕</button></div>`;
+}
+const $ = id => document.getElementById(id);
+const Stage = {
+  sub(t){ const e = $('sub'); if (e) e.textContent = t; },
+  hud(t){ const e = $('hud'); if (e) e.textContent = t; },
+  ovl(html, mid){ const e = $('ovl'); if (e){ e.className = mid ? 'mid' : ''; e.innerHTML = html; } },
+  setHour(h){ const e = $('hh'); if (e) e.style.transform = `rotate(${h*30}deg)`; const m = $('mh'); if (m) m.style.transform = 'rotate(0deg)'; Stage.hud(fa(h)+' بامداد'); },
+  tick(s, total){ const m = $('mh'); if (m) m.style.transform = `rotate(${Math.round((s+1)*360/total)}deg)`; },
+  sleepAll(){ G.names.forEach((_,i)=>{ const e = $('m'+i); if (e) e.classList.remove('awake'); }); },
+  wake(list){ Stage.sleepAll(); list.forEach(i=>{ const e = $('m'+i); if (e) e.classList.add('awake'); }); },
+  pickable(list){ G.names.forEach((_,i)=>{ const e = $('m'+i); if (e){ e.classList.toggle('pickable', list.includes(i)); if(!list.length) e.classList.remove('picked'); } }); },
+  picked(list){ G.names.forEach((_,i)=>{ const e = $('m'+i); if (e) e.classList.toggle('picked', list.includes(i)); }); },
+  steal(i){
+    const [x,y] = seat(i, G.n), e = $('cheese'); if (!e) return;
+    e.style.transform = `translate(${x-180}px,${y-62-394}px) scale(.45)`;
+    setTimeout(()=>{ e.style.opacity = '0'; }, 1500);
+  },
+  die(i, d){
+    const b = $('bub'), t = $('bubt'); if (!b || !t) return;
+    const [x,y] = seat(i, G.n); b.setAttribute('transform', `translate(${x} ${y-78})`);
+    t.textContent = DIE[d-1]; b.style.opacity = '1';
+    setTimeout(()=>{ b.style.opacity = '0'; }, 4500);
+  },
+  dawn(){ const s = $('stage'); if (s) s.classList.add('dawn'); }
+};
+
+/* ---------- night director ---------- */
+async function hourScene(h, d){
+  const awake = G.wake.map((x,j)=>x.includes(h)?j:-1).filter(j=>j>=0);
+  const T = WIN[set.pace] || 8;
+  Stage.ovl(''); Stage.setHour(h); Stage.sleepAll(); fx('hour');
+  await say(`ساعت ${HW[h]} بامداد است. موش‌هایی که عدد تاسشان ${HW[h]} است بیدار شوند.`, d);
+  Stage.wake(awake);
+  const th = G.thief;
+  const stealNow = awake.includes(th) && h===G.wake[th][0] && !G.cheeseGone;
+  const solo = awake.length===1 && G.roles[awake[0]]!=='thief' && G.n!==4 && G.peek[awake[0]]===undefined;
+  if (solo){
+    G.ui = { peek:{ who:awake[0] } };
+    Stage.pickable(G.names.map((_,j)=>j).filter(j=>j!==awake[0]));
+    Stage.ovl(`<div class="panel"><b>تاس کدام موش را می‌خواهی ببینی؟</b><p class="dim">روی او بزن.</p></div>`);
+  }
+  for (let s=0; s<T; s++){
+    Stage.tick(s, T); fx('tick');
+    if (stealNow && s===1){ Stage.steal(th); G.cheeseGone = true; }
+    await w(1000, d);
+  }
+  G.ui = null; Stage.pickable([]); Stage.ovl('');
+  Stage.sleepAll();
+  await say('موش‌ها به خواب بروند.', d);
+}
+async function followScene(d){
+  const th = G.thief, {cand,k} = pickInfo(), n = G.n;
+  Stage.ovl(''); Stage.sleepAll();
+  await say(n===5 ? 'دزد پنیر بیدار شود و همراه خود را انتخاب کند.'
+    : 'همه دست راست را به وسط میز بیاورند. دزد پنیر بیدار شود و همراهان خود را انتخاب کند.', d);
+  Stage.wake([th]);
+  if (!G.pickDone){
+    if (!G.pickInit){ G.pickInit = true; if (cand.length<=k) G.pick = cand.slice(); }
+    G.ui = { follow:{ cand, k } };
+    Stage.pickable(cand); Stage.picked(G.pick);
+    drawFollowPanel();
+    await new Promise((res,rej)=>{ d.rej = rej; d.follow = res; });
+    G.followers = G.pick.slice(); G.log.push({k:'fol', p:G.followers.slice()});
+    G.pickDone = true; G.ui = null;
+    Stage.pickable([]); Stage.ovl('');
+  }
+  Stage.sleepAll();
+  await say('همراهان دزد بیدار شوند.', d);
+  const T = Math.max(4, (WIN[set.pace]||8)-2);
+  Stage.wake(n===7 ? G.followers.slice() : [th, ...G.followers]);
+  for (let s=0; s<T; s++){ Stage.tick(s, T); fx('tick'); await w(1000, d); }
+  Stage.sleepAll();
+  await say('همه به خواب بروند.', d);
+}
+function drawFollowPanel(){
+  const u = G.ui && G.ui.follow; if (!u) return;
+  const ok = G.pick.length===u.k;
+  const msg = u.k===0 ? 'کسی تو را ندید؛ پیرو نداری.'
+    : G.n===5 ? 'کسی که دیدت، پیروی توست. روی او بزن.'
+    : `${fa(u.k)} نفر را انتخاب کن و با لمس دستشان خبرشان کن.`;
+  Stage.ovl(`<div class="panel"><b>${msg}</b><button class="btn sm" id="fok" data-act="followOk" ${ok?'':'disabled'}>${u.k===0?'باشه':'تأیید همراهان'}</button></div>`);
+}
+async function dawnScene(d){
+  Stage.ovl('');
+  await say('همه بخوابند. خورشید در حال طلوع است.', d);
+  Stage.setHour(6); Stage.dawn(); fx('dawn');
+  await w(4500, d);
+  await say('صبح شده است! همه موش‌ها بیدار شوند!', d);
+  Stage.wake(G.names.map((_,i)=>i)); Stage.hud('☀️ صبح');
+  await w(1500, d);
+}
+async function runNight(){
+  const d = newDir();
+  try{
+    if (G.nstage==='hours'){
+      if (!G.nopened){ Stage.setHour(1); await say('همه موش‌ها بخوابند.', d); G.nopened = true; }
+      for (; G.nh<=6; G.nh++){ await hourScene(G.nh, d); save('game', G); }
+      G.nstage = G.n>=5 ? 'follow' : 'dawn'; save('game', G);
+    }
+    if (G.nstage==='follow'){ await followScene(d); G.nstage = 'dawn'; save('game', G); }
+    await dawnScene(d);
+    DIR = null;
+    G.phase = 'day'; G.left = set.talk; G.paused = false; G.ui = null;
+    render();
+  }catch(e){
+    if (e!==CANCEL) throw e;
+  }
 }
 
 /* ---------- views ---------- */
@@ -297,7 +554,7 @@ function homeView(){
     <div class="menu">
       <button class="btn" data-act="to" data-v="setup">🎲 بازی جدید<small>تعداد بازیکنان و تنظیمات</small></button>
       <button class="btn ghost" data-act="to" data-v="rules">📖 راهنمای بازی<small>آموزش قوانین</small></button>
-      <button class="btn ghost" data-act="to" data-v="settings">⚙️ تنظیمات<small>صدا، زمان‌بندی و امکانات اختیاری</small></button>
+      <button class="btn ghost" data-act="to" data-v="settings">⚙️ تنظیمات<small>راوی، صدا و زمان‌بندی</small></button>
     </div>
     ${extra.length ? `<div class="row">${extra.join('')}</div>` : ''}`;
 }
@@ -319,34 +576,41 @@ function setupView(){
 }
 
 function rulesView(){
-  return `<div class="card"><h2>📖 آموزش قوانین</h2>
+  return `<div class="card"><h2>📖 راهنمای بازی</h2>
+    <p class="dim">در بازی، راوی همه‌چیز را اعلام می‌کند. این صفحه فقط برای مرور است.</p>
     <h3>هدف</h3><p>یکی از شما دزد پنیر است. موش‌های خواب‌آلود باید او را پیدا کنند و دزد باید لو نرود.</p>
-    <h3>آماده‌سازی</h3><p>هر نفر نقش مخفی و یک تاس مخفی می‌گیرد. عدد تاس، ساعت بیدارشدنش در شب است.</p>
+    <h3>شروع</h3><p>گوشی دست‌به‌دست می‌شود و هر نفر نقش و تاس مخفی‌اش را می‌بیند. عدد تاس، ساعت بیدارشدنش است.</p>
     <h3>شب</h3><ul>
-      <li>ساعت‌های ۱ تا ۶ اعلام می‌شود. هر کس در ساعت تاسش بیدار است.</li>
-      <li>کسانی که هم‌ساعت‌اند همدیگر را می‌بینند.</li>
-      <li>دزد پنیر را برمی‌دارد. هر کس هم‌ساعت او باشد، او را می‌بیند.</li>
-      <li>موش تنها می‌تواند تاس یک نفر دیگر را ببیند.</li>
-      <li>هر نفر گزارش شبانه‌اش را فقط روی گوشی خودش می‌بیند.</li></ul>
-    <h3>پیروها (۵ نفر به بالا)</h3><p>دزد پیرو می‌گیرد و پیرو طرف دزد را می‌گیرد. در ۵ نفره، کسی که دزد را دیده؛ در ۶ نفره، یک نفر به انتخاب دزد؛ در ۷ و ۸ نفره، دو نفر.</p>
+      <li>گوشی را وسط میز بگذارید و چشم‌ها را ببندید.</li>
+      <li>راوی ساعت‌های ۱ تا ۶ را اعلام می‌کند. هر کس عدد تاسش را شنید، چشم باز می‌کند و صحنه را روی گوشی می‌بیند.</li>
+      <li>کسانی که هم‌ساعت‌اند همدیگر را می‌بینند. دزد پنیر را برمی‌دارد و هر کس بیدار باشد می‌بیند.</li>
+      <li>موشِ تنها می‌تواند تاس یک نفر را ببیند: روی موش او بزند.</li>
+      <li>در ۵ نفر به بالا دزد پیرو انتخاب می‌کند. دزد روی گوشی انتخاب می‌کند و پیروها را با لمس دست خبر می‌کند.</li>
+      <li>راوی می‌گوید کی بخوابید و کی بیدار شوید. تا صبح چشم‌ها بسته بماند.</li></ul>
     <h3>۴ نفره</h3><p>هر نفر دو تاس دارد. موش یکی را برای بیدارشدن انتخاب می‌کند و دزد در هر دو ساعت بیدار است. دیدن تاس دیگران و پیرو نداریم.</p>
-    <h3>روز</h3><p>بحث کنید. هر چیزی بگویید، ولی نقش و تاس خود را نشان ندهید. بعد هر نفر مخفیانه به یک نفر رأی می‌دهد.</p>
-    <h3>پایان</h3><p>پررأی‌ترین نفر نقشش را رو می‌کند (در تساوی، همه‌ی پررأی‌ها). اگر دزد باشد، موش‌ها می‌برند؛ وگرنه دزد و پیروهایش.</p>
-    <h3>موش بدشانس</h3><p>در ۶ نفر به بالا قابل فعال‌شدن است. مثل موش‌ها رفتار می‌کند، ولی تنها وقتی برنده است که بیشترین رأی را بگیرد.</p>
+    <h3>روز</h3><p>بحث کنید. هر چیزی بگویید، ولی نقش و تاس خود را نشان ندهید. بعد هر نفر مخفیانه رأی می‌دهد.</p>
+    <h3>پایان</h3><p>پررأی‌ترین نفر نقشش رو می‌شود (در تساوی، همه‌ی پررأی‌ها). اگر دزد باشد، موش‌ها می‌برند؛ وگرنه دزد و پیروهایش.</p>
+    <h3>موش بدشانس</h3><p>در ۶ نفر به بالا قابل فعال‌شدن است. اگر بیشترین رأی را بگیرد، تنها برنده است.</p>
     <p class="dim" style="font-size:14px">مخفی‌کردن اطلاعات روی یک گوشی مشترک امنیت مطلق نیست؛ هدف جلوگیری از افشای تصادفی است.</p></div>`;
 }
 
 function settingsView(){
   const sw = (k, t, d) => `<div class="setrow"><div>${t}<small>${d}</small></div><input type="checkbox" data-set="${k}" ${set[k]?'checked':''}></div>`;
+  const hasFa = !!voiceFa();
+  const voiceInfo = !hasTTS() ? 'این مرورگر گفتار ندارد؛ فقط زیرنویس نمایش داده می‌شود.'
+    : hasFa ? 'صدای فارسی روی این دستگاه پیدا شد.'
+    : 'صدای فارسی روی این دستگاه پیدا نشد؛ فعلاً فقط زیرنویس. می‌توانید در تنظیمات گوشی صدای فارسی نصب کنید.';
   return `<div class="card"><h2>⚙️ تنظیمات</h2>
     <p class="dim" style="font-size:14px">خاموش یا روشن بودن این‌ها روی قوانین بازی اثری ندارد.</p>
+    ${sw('voice','🎙 صدای راوی',voiceInfo)}
     ${sw('music','🎵 موسیقی پس‌زمینه','آرام در روز و مرموز در شب')}
-    ${sw('sfx','🔊 افکت صوتی','تاس، ساعت و بیدارشدن')}
+    ${sw('sfx','🔊 افکت صوتی','تیک‌تاک ساعت، تاس و طلوع خورشید')}
     ${sw('hist','🕘 تاریخچه‌ی بازی','ثبت نتیجه‌ی دورهای قبل')}
     ${sw('stats','📊 آمار بازیکنان','برد و باخت بر اساس نام')}
     ${sw('ach','🏅 دستاوردها','نشان‌های سرگرم‌کننده')}
     <div class="setrow"><div>⏱ زمان بحث</div><select data-setnum="talk">${[60,120,180,300,480].map(s=>`<option value="${s}" ${set.talk===s?'selected':''}>${fa(s/60)} دقیقه</option>`).join('')}</select></div>
-    <div class="setrow"><div>🌙 سرعت اعلام ساعت‌ها</div><select data-setnum="hourSec">${[[1,'سریع'],[2,'معمولی'],[3,'آهسته'],[4,'خیلی آهسته']].map(([v,t])=>`<option value="${v}" ${set.hourSec===v?'selected':''}>${t}</option>`).join('')}</select></div>
+    <div class="setrow"><div>🌙 سرعت اعلام ساعت‌ها<small>مدت بازماندن چشم‌ها در هر ساعت</small></div><select data-setnum="pace">${[[1,'سریع'],[2,'معمولی'],[3,'آهسته']].map(([v,t])=>`<option value="${v}" ${set.pace===v?'selected':''}>${t}</option>`).join('')}</select></div>
+    <button class="btn ghost sm" data-act="voiceTest">🔈 امتحان صدای راوی</button>
     ${wipeAsk
       ? `<div class="note">تاریخچه، آمار و دستاوردها پاک شود؟</div><div class="row"><button class="btn ghost sm" data-act="wipeNo">نه</button><button class="btn sm" data-act="wipeYes">پاک شود</button></div>`
       : `<button class="btn ghost sm" data-act="wipeAsk">🗑 پاک‌کردن تاریخچه و آمار</button>`}
@@ -403,85 +667,9 @@ function dealView(){
     <button class="btn" data-act="nextDeal" ${ready?'':'disabled'}>اطلاعات را دیدم؛ پنهان کن</button></div>`;
 }
 
-function introView(){
-  const h = G.introH;
-  if (h===0) return `<div class="card center"><div class="big moon">🌙</div><h2>شب شد</h2>
-    <p>گوشی را وسط میز بگذارید. ساعت‌ها یکی‌یکی اعلام می‌شود و بعد هر نفر گزارش شبانه‌ی خودش را روی گوشی می‌بیند.</p>
-    <button class="btn" data-act="introStart">اعلام ساعت‌ها</button></div>`;
-  if (h>=7) return `<div class="card center"><div class="big">🌅</div><h2>شب تمام شد</h2><p class="dim">حالا نوبت گزارش‌های محرمانه است.</p>
-    <button class="btn" data-act="introDone">شروع گزارش‌ها</button></div>`;
-  return `<div class="card center"><div class="hour">${fa(h)}</div><h2>ساعت ${fa(h)} صبح</h2>
-    <p class="dim">هر کس تاسش ${fa(h)} است، بیدار است.</p>
-    <button class="btn ghost sm" data-act="introSkip">رد کردن</button></div>`;
-}
-
-function nightView(){
-  const i = G.i, r = G.roles[i], isT = r==='thief';
-  if (G.step==='pass') return passView(i, 'گزارش شبانه‌ی تو آماده است.');
-  let h = `<div class="card"><span class="tag">🌙 شب · ${G.avs[i]} ${esc(G.names[i])} · ${ROLE[r].name}</span><ul class="plain">`;
-  for (const hr of G.wake[i]){
-    const o = awakeWith(i,hr);
-    h += `<li>🕐 ساعت ${fa(hr)} بیدار شدی. ${o.length ? 'هم‌ساعت‌هایت: '+list(o)+'.' : 'کسی بیدار نبود؛ تنها بودی.'}</li>`;
-  }
-  if (isT) h += `<li>🧀 پنیر را برداشتی${thiefWatchers().length ? ' و '+list(thiefWatchers())+' دیدندت.' : '. کسی ندید.'}</li>`;
-  else if (G.wake[i].some(x=>G.wake[G.thief].includes(x))) h += `<li>👀 دیدی ${nm(G.thief)} پنیر را برداشت!</li>`;
-  h += `</ul>`;
-  let ready = true;
-  if (!isT && canPeek(i)){
-    if (G.peek[i]===undefined){
-      h += `<div class="note">تنها بودی؛ می‌توانی تاس یک نفر را ببینی:</div>` +
-        G.names.map((_,j)=> j===i ? '' : `<button class="opt" data-act="peek" data-v="${j}">${G.avs[j]} ${esc(G.names[j])}</button>`).join('') +
-        `<button class="btn ghost" data-act="peek" data-v="-1">نمی‌خواهم ببینم</button>`;
-      ready = false;
-    } else if (G.peek[i]>=0){
-      const j = G.peek[i], d = G.dice[j][0];
-      h += `<div class="note">تاس ${nm(j)}: <span class="die" style="font-size:34px;vertical-align:middle">${DIE[d-1]}</span> (ساعت ${fa(d)})</div>`;
-    }
-  } else if (!isT && G.n===4) {
-    h += `<p class="dim">در حالت ۴ نفره دیدن تاس دیگران مجاز نیست.</p>`;
-  } else if (!isT && G.wake[i].some(x=>awakeWith(i,x).length)) {
-    h += `<p class="dim">هم‌ساعت داشتی، پس کاری نمی‌کنی.</p>`;
-  }
-  if (isT && G.n>=5){
-    const {cand,k} = pickInfo();
-    if (!G.pickInit){ G.pickInit = true; if (cand.length<=k) G.pick = cand.slice(); }
-    if (k===0){
-      h += `<div class="note">کسی تو را ندید؛ پیرو نداری.</div>`;
-    } else {
-      h += `<div class="note">${G.n===5?'کسی که دیدت پیرو تو می‌شود':`${fa(k)} پیرو انتخاب کن`}:</div>` +
-        cand.map(j=>`<button class="opt ${G.pick.includes(j)?'sel':''}" data-act="pick" data-v="${j}">${G.avs[j]} ${esc(G.names[j])}</button>`).join('');
-      ready = G.pick.length===k;
-    }
-  }
-  h += `<button class="btn" data-act="nextNight" ${ready?'':'disabled'}>گزارش را دیدم؛ پنهان کن</button></div>`;
-  return h;
-}
-
-function noteView(){
-  const i = G.i, r = G.roles[i];
-  if (G.step==='pass') return passView(i, 'یادداشت پایانی شب.');
-  const fol = G.followers.includes(i);
-  let body;
-  if (r==='thief'){
-    body = G.followers.length ? `پیروهای تو: ${list(G.followers)}.` : 'پیرویی نداری.';
-  } else if (fol){
-    const other = G.followers.filter(x=>x!==i);
-    if (G.n===5) body = `تو دیدی دزد کیست (${nm(G.thief)}). حالا پیروی او هستی و با او می‌بری یا می‌بازی.`;
-    else if (G.n===6) body = `تو پیرو انتخاب شدی. دزد ${nm(G.thief)} است.`;
-    else if (G.n===7) body = `تو پیرو شدی. پیرو دیگر: ${list(other)}. دزد را نمی‌شناسی.`;
-    else body = `تو پیرو شدی. دزد ${nm(G.thief)} است و پیرو دیگر ${list(other)}.`;
-    if (r==='fall') body += ' ولی هنوز فقط با گرفتن بیشترین رأی تنها برنده‌ای.';
-  } else body = 'چیز تازه‌ای برای تو اتفاق نیفتاد.';
-  return `<div class="card"><span class="tag">☀️ پایان شب · ${G.avs[i]} ${esc(G.names[i])}</span>
-    <div class="note">${body}</div><button class="btn" data-act="nextNote">پنهان کن و ادامه بده</button></div>`;
-}
-
-function dayView(){
-  const m = Math.floor(G.left/60), s = G.left%60;
-  return `<div class="card center"><div class="big">☀️</div><h2>روز شد! بحث کنید</h2>
-    <p class="dim">هر چیزی بگویید، ولی نقش یا تاس خود را نشان ندهید.</p>
-    <div class="pgrid">${G.names.map((_,j)=>`<div><span>${G.avs[j]}</span>${esc(G.names[j])}</div>`).join('')}</div>
-    <div class="clock" id="clock">${fa(m)}:${fa(String(s).padStart(2,'0'))}</div>
+function clockText(){ const m = Math.floor(G.left/60), s = G.left%60; return fa(m)+':'+fa(String(s).padStart(2,'0')); }
+function dayPanel(){
+  return `<div class="panel"><div class="clock" id="clock">${clockText()}</div>
     <div class="row"><button class="btn ghost sm" data-act="more">+۳۰ ثانیه</button><button class="btn ghost sm" data-act="pause">${G.paused?'ادامه':'توقف'}</button></div>
     <button class="btn" data-act="toVote">رفتن به رأی‌گیری</button></div>`;
 }
@@ -509,6 +697,13 @@ function logHtml(){
 
 function resultView(){
   const R = G.res, T = G.thief;
+  if (!G.rvDone){
+    const cards = R.top.map(j=>`<div class="flip"><div class="f">${G.avs[j]}<span>${esc(G.names[j])}</span></div>
+      <div class="b role-${ROLE[G.roles[j]].cls}">${ROLE[G.roles[j]].emoji}<span>${ROLE[G.roles[j]].name}</span></div></div>`).join('');
+    return `<div class="card center"><h2>بیشترین رأی…</h2>${cards}
+      <div class="fadein"><div class="win">${R.win==='fall'?'🤕 موش بدشانس برنده شد!':R.win==='sleepy'?'😴 دزد پنیر لو رفت!':'🧀 دزد فرار کرد!'}</div>
+      <button class="btn" data-act="rvDone">دیدن جزئیات</button></div></div>`;
+  }
   const banner = R.win==='fall' ? '🤕 موش بدشانس برنده شد!' : R.win==='sleepy' ? '😴 موش‌ها بردند!' : '🧀 دزد و پیروها بردند!';
   const sub = R.win==='fall' ? `${nm(R.fi)} بیشترین رأی را گرفت و تنها برنده است.`
     : R.win==='sleepy' ? `دزد پنیر ${nm(T)} لو رفت.` : `دزد پنیر ${nm(T)} بود و لو نرفت.`;
@@ -528,22 +723,18 @@ function resultView(){
 }
 
 /* ---------- render ---------- */
-const TITLES = { setup:'بازی جدید', rules:'راهنما', settings:'تنظیمات', history:'تاریخچه', stats:'آمار', ach:'دستاوردها' };
 function render(){
   if (timer && !(G && G.phase==='day' && !G.paused)){ clearInterval(timer); timer = null; }
-  if (introT && !(G && G.phase==='intro')){ clearInterval(introT); introT = null; }
-  let html;
+  let html, stage = false;
   if (G){
     switch (G.phase){
       case 'deal': html = dealView(); break;
-      case 'intro': html = introView(); break;
-      case 'night': html = nightView(); break;
-      case 'note': html = noteView(); break;
-      case 'day': html = dayView(); break;
+      case 'night': html = stageHtml(false); stage = true; break;
+      case 'day': html = stageHtml(true); stage = true; break;
       case 'vote': html = voteView(); break;
       default: html = resultView();
     }
-    navBtn.hidden = false; navBtn.textContent = 'خروج'; navBtn.dataset.act = 'quitAsk';
+    navBtn.hidden = stage; navBtn.textContent = 'خروج'; navBtn.dataset.act = 'quitAsk';
   } else {
     html = { home:homeView, setup:setupView, rules:rulesView, settings:settingsView, history:historyView, stats:statsView, ach:achView }[scr]();
     navBtn.hidden = scr==='home'; navBtn.textContent = '‹ بازگشت'; navBtn.dataset.act = 'home';
@@ -552,29 +743,45 @@ function render(){
     <div class="row"><button class="btn ghost" data-act="quitNo">ادامه</button><button class="btn" data-act="quitYes">خروج</button></div></div></div>`;
   $app.innerHTML = html;
   window.scrollTo(0,0);
-  if (G && G.phase==='day' && !G.paused && !timer) startTimer();
+  if (G && G.phase==='night'){
+    Stage.hud(G.nstage==='hours' ? fa(Math.min(G.nh,6))+' بامداد' : '۶ بامداد');
+    if (!DIR){
+      const fresh = G.nh===1 && !G.nopened;
+      Stage.sub(fresh ? 'شب شد…' : 'شب متوقف شد.');
+      Stage.ovl(`<div class="panel"><h2>${fresh?'🌙 شب شد':'⏸ شب متوقف شد'}</h2>
+        <p class="dim">${fresh?'گوشی را وسط میز بگذارید و چشم‌ها را ببندید. راوی همه‌چیز را اعلام می‌کند.':'گوشی را وسط میز بگذارید و چشم‌ها را ببندید.'}</p>
+        <button class="btn" data-act="nightGo">${fresh?'شروع شب':'ادامه‌ی شب'}</button></div>`, true);
+    }
+  }
+  if (G && G.phase==='day'){
+    Stage.wake(G.names.map((_,i)=>i)); Stage.hud('☀️ صبح'); Stage.ovl(dayPanel());
+    Stage.sub('پنیر دزدیده شده! بحث کنید و دزد را پیدا کنید.');
+    if (!G.daySaid){ G.daySaid = true; narrate('پنیر دزدیده شده! بحث کنید و دزد را پیدا کنید.'); }
+    if (!G.paused && !timer) startTimer();
+  }
+  if (G && G.phase==='result' && !G.rvDone && !G.rvSaid){
+    G.rvSaid = true; fx('win');
+    const line = G.res.win==='fall' ? 'موش بدشانس بیشترین رأی را گرفت و برد!' : G.res.win==='sleepy' ? 'دزد پنیر پیدا شد! موش‌ها بردند!' : 'دزد پنیر فرار کرد! دزد و همراهانش بردند!';
+    setTimeout(()=>narrate(line), 2600);
+  }
   if (G && G.phase!=='result') save('game', G);
   syncMusic();
 }
 
-function clockText(){ const m = Math.floor(G.left/60), s = G.left%60; return fa(m)+':'+fa(String(s).padStart(2,'0')); }
 function startTimer(){
   timer = setInterval(()=>{
     if (G.left>0) G.left--;
     const el = document.getElementById('clock'); if (el) el.textContent = clockText();
     save('game', G);
-    if (G.left===0){ clearInterval(timer); timer = null; try{ navigator.vibrate && navigator.vibrate(300); }catch(e){} fx('wake'); }
+    if (G.left===0){ clearInterval(timer); timer = null; try{ navigator.vibrate && navigator.vibrate(300); }catch(e){} fx('hour'); }
   }, 1000);
-}
-function introTick(){
-  G.introH++;
-  if (G.introH>=7){ clearInterval(introT); introT = null; G.introRun = false; fx('wake'); } else fx('tick');
-  render();
 }
 
 /* ---------- privacy: cover secrets when the screen is left ---------- */
 function cover(){
-  if (G && G.step==='show' && ['deal','night','note','vote'].includes(G.phase)){ G.step = 'pass'; G.seen = false; G.sel = null; render(); }
+  if (!G) return;
+  if (G.phase==='night' && DIR){ cancelDir(); render(); return; }
+  if (G.step==='show' && ['deal','vote'].includes(G.phase)){ G.step = 'pass'; G.seen = false; G.sel = null; render(); }
 }
 function trapBack(){ try{ if (location.hash!=='#game') history.pushState(null,'','#game'); }catch(e){} }
 document.addEventListener('visibilitychange', ()=>{
@@ -583,6 +790,7 @@ document.addEventListener('visibilitychange', ()=>{
 });
 window.addEventListener('pagehide', cover);
 window.addEventListener('popstate', ()=>{ if (G){ cover(); trapBack(); } });
+try{ if (hasTTS()) speechSynthesis.onvoiceschanged = ()=>{ if (!G && scr==='settings') render(); }; }catch(e){}
 
 /* ---------- flow ---------- */
 function advance(after){
@@ -592,7 +800,7 @@ function advance(after){
 }
 const A = {
   to(v){ scr = v; wipeAsk = false; render(); },
-  home(){ G = null; scr = 'home'; wipeAsk = false; render(); },
+  home(){ cancelDir(); G = null; scr = 'home'; wipeAsk = false; render(); },
   inc(){ if (cfg.n<8) cfg.n++; render(); },
   dec(){ if (cfg.n>4) cfg.n--; render(); },
   av(v){
@@ -609,8 +817,7 @@ const A = {
   },
   start,
   resume(){
-    G = savedGame; savedGame = null; G.step = 'pass'; G.seen = false; G.sel = null;
-    if (G.phase==='intro'){ G.introH = 0; G.introRun = false; }
+    G = savedGame; savedGame = null; G.step = 'pass'; G.seen = false; G.sel = null; G.ui = null;
     trapBack(); render();
   },
   discard(){ drop('game'); savedGame = null; render(); },
@@ -618,44 +825,50 @@ const A = {
   reveal(){ G.seen = true; fx('dice'); render(); },
   choose(v){ G.wake[G.i] = [+v]; render(); },
   nextDeal(){
-    advance(()=>{ G.phase = 'intro'; G.introH = 0; G.introRun = false; G.i = 0; G.step = 'pass'; G.seen = false; G.log = buildLog(); });
+    advance(()=>{ G.phase = 'night'; G.i = 0; G.step = 'pass'; G.seen = false; G.log = buildLog(); G.nh = 1; G.nstage = 'hours'; });
     render();
   },
-  introStart(){
-    ac(); fx('wake'); G.introRun = true; G.introH = 1; fx('tick');
-    introT = setInterval(introTick, set.hourSec*1000); render();
+  nightGo(){
+    ac();
+    try{ if (hasTTS() && set.voice) speechSynthesis.speak(new SpeechSynthesisUtterance(' ')); }catch(e){}
+    G.ui = null; Stage.ovl('');
+    return runNight();
   },
-  introSkip(){ if (introT){ clearInterval(introT); introT = null; } G.introRun = false; G.introH = 7; render(); },
-  introDone(){ G.phase = 'night'; G.i = 0; G.step = 'pass'; G.seen = false; render(); },
-  peek(v){
-    v = +v; G.peek[G.i] = v;
-    if (v>=0) G.log.push({k:'peek', who:G.i, t:v, d:G.dice[v][0]});
-    render();
+  stageTap(v){
+    v = +v; const u = G && G.ui; if (!u) return;
+    if (u.peek){
+      const who = u.peek.who;
+      if (v===who || G.peek[who]!==undefined) return;
+      G.peek[who] = v; G.log.push({k:'peek', who, t:v, d:G.dice[v][0]});
+      Stage.pickable([]); Stage.ovl(''); Stage.die(v, G.dice[v][0]);
+    } else if (u.follow){
+      if (!u.follow.cand.includes(v)) return;
+      const p = G.pick;
+      if (p.includes(v)) G.pick = p.filter(x=>x!==v);
+      else if (p.length<u.follow.k) p.push(v);
+      else if (u.follow.k===1) G.pick = [v];
+      Stage.picked(G.pick); drawFollowPanel();
+    }
   },
-  pick(v){
-    v = +v; const {k} = pickInfo(), p = G.pick;
-    if (p.includes(v)) G.pick = p.filter(x=>x!==v); else if (p.length<k) p.push(v); else if (k===1) G.pick = [v];
-    render();
+  followOk(){
+    const u = G && G.ui && G.ui.follow;
+    if (u && G.pick.length===u.k && DIR && DIR.follow) DIR.follow();
   },
-  nextNight(){
-    if (G.roles[G.i]==='thief'){ G.followers = G.pick.slice(); if (G.n>=5) G.log.push({k:'fol', p:G.followers.slice()}); }
-    advance(()=>{ G.i = 0; G.step = 'pass'; G.phase = G.n>=5 ? 'note' : 'day'; });
-    render();
-  },
-  nextNote(){ advance(()=>{ G.phase = 'day'; }); render(); },
   more(){ G.left += 30; if (!timer && !G.paused && G.phase==='day') startTimer(); const el = document.getElementById('clock'); if (el) el.textContent = clockText(); },
   pause(){ G.paused = !G.paused; render(); },
-  toVote(){ G.phase = 'vote'; G.i = 0; G.step = 'pass'; G.sel = null; render(); },
+  toVote(){ G.phase = 'vote'; G.i = 0; G.step = 'pass'; G.sel = null; render(); narrate('رأی‌گیری آغاز شد. هر کس مخفیانه به مظنونش رأی بدهد.'); },
   sel(v){ G.sel = +v; render(); },
   cast(){
     G.votes[G.i] = G.sel;
     advance(()=>{ finish(); });
     render();
   },
+  rvDone(){ G.rvDone = true; render(); },
   again(){ start(); },
-  quitAsk(){ quitAsk = true; render(); },
+  quitAsk(){ if (G && G.phase==='night') cancelDir(); quitAsk = true; render(); },
   quitNo(){ quitAsk = false; render(); },
-  quitYes(){ quitAsk = false; drop('game'); savedGame = null; G = null; scr = 'home'; render(); },
+  quitYes(){ quitAsk = false; cancelDir(); drop('game'); savedGame = null; G = null; scr = 'home'; render(); },
+  voiceTest(){ ac(); if (!speak('سلام! من راوی بازی دزد پنیر هستم. ساعت یک بامداد است. موش‌ها بیدار شوند.', ()=>{})) { /* no voice: nothing to play */ } },
   wipeAsk(){ wipeAsk = true; render(); },
   wipeNo(){ wipeAsk = false; render(); },
   wipeYes(){ drop('hist'); drop('stats'); drop('ach'); wipeAsk = false; render(); }
@@ -664,7 +877,7 @@ const A = {
 navBtn.addEventListener('click', ()=>{ const f = A[navBtn.dataset.act]; if (f) f(); });
 document.addEventListener('click', e=>{
   const b = e.target.closest('#app [data-act]');
-  if (!b || b.disabled) return;
+  if (!b || b.disabled || (b.getAttribute && b.getAttribute('disabled')!==null)) return;
   if (set.sfx || set.music) ac();
   const f = A[b.dataset.act]; if (f) f(b.dataset.v);
 });
